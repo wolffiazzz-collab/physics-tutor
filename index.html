@@ -683,6 +683,346 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+
+    /* ==================== FORMULA DRAWER ==================== */
+    .btn.formula-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .btn.formula-btn:hover {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .formula-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 18px;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .formula-fab:hover {
+      transform: translateY(-2px);
+      background: var(--primary-hover);
+    }
+    .formula-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .formula-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .formula-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(490px, 96vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
+    }
+    .formula-drawer.open { transform: translateX(0); }
+    .fd-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .fd-head h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .fd-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      background: var(--surface-2);
+    }
+    .fd-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .fd-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .fd-body {
+      padding: 14px 18px 28px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .fd-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .fd-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .fd-title { font-weight: 800; font-size: 0.92rem; }
+    .fd-eq {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .fd-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .fd-meta strong { color: var(--text); }
+
+    /* ==================== WORKED EXAMPLES ==================== */
+    .we-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .we-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .we-title {
+      margin: 4px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .we-problem {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin: 10px 0 14px;
+      line-height: 1.7;
+    }
+    .we-diagram-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .we-diagram-caption {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .we-diagram-box svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .we-sources {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .we-sources-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .we-source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+    .we-source-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .src-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .src-chip.c-red { background: rgba(220,38,38,0.13); color: #dc2626; border-color: rgba(220,38,38,0.35); }
+    .src-chip.c-blue { background: rgba(37,99,235,0.13); color: #2563eb; border-color: rgba(37,99,235,0.35); }
+    .src-chip.c-green { background: rgba(22,163,74,0.13); color: #16a34a; border-color: rgba(22,163,74,0.35); }
+    .src-chip.c-orange { background: rgba(217,119,6,0.14); color: #d97706; border-color: rgba(217,119,6,0.38); }
+    .src-chip.c-purple { background: rgba(124,58,237,0.13); color: #7c3aed; border-color: rgba(124,58,237,0.35); }
+    [data-theme="dark"] .src-chip.c-red { color: #f87171; }
+    [data-theme="dark"] .src-chip.c-blue { color: #60a5fa; }
+    [data-theme="dark"] .src-chip.c-green { color: #4ade80; }
+    [data-theme="dark"] .src-chip.c-orange { color: #fbbf24; }
+    [data-theme="dark"] .src-chip.c-purple { color: #c084fc; }
+
+    .we-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .we-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      animation: fadeIn 0.18s ease;
+    }
+    .we-step-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .we-step-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .we-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .we-why {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .we-why strong { color: var(--text); }
+    .we-math {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.85;
+      overflow-x: auto;
+    }
+    .we-math .math-line {
+      display: block;
+      margin: 2px 0;
+    }
+    .we-note {
+      margin-top: 7px;
+      font-size: 0.81rem;
+      color: var(--warning);
+      font-weight: 600;
+    }
+    .we-answer {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .we-step-controls {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -704,15 +1044,17 @@
             <small>คะแนนข้อสอบจำลอง</small>
             <strong id="global-score" class="mono">0 / 24</strong>
           </div>
+          <button id="open-formula-top" class="btn formula-btn" type="button" title="เปิดคลังสูตรฟิสิกส์ดูได้ทุกหน้า">📖 เปิดดูสูตร</button>
           <button id="theme-toggle" class="btn" type="button" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
         </div>
       </div>
 
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="guide">1. สรุปเนื้อหา &amp; สูตรลัด</button>
-        <button class="tab-btn" data-tab="flashcards">2. Flashcards ทฤษฎี (10 ใบ)</button>
-        <button class="tab-btn" data-tab="simulators">3. จำลองภาพฟิสิกส์ (4 เรื่อง)</button>
-        <button class="tab-btn" data-tab="quiz">4. ตะลุยข้อสอบ 24 ข้อ</button>
+        <button class="tab-btn" data-tab="examples">2. ตัวอย่างวิธีทำละเอียด (7 แนว)</button>
+        <button class="tab-btn" data-tab="flashcards">3. Flashcards ทฤษฎี (10 ใบ)</button>
+        <button class="tab-btn" data-tab="simulators">4. จำลองภาพฟิสิกส์ (4 เรื่อง)</button>
+        <button class="tab-btn" data-tab="quiz">5. ตะลุยข้อสอบ 24 ข้อ</button>
       </nav>
     </header>
 
@@ -957,8 +1299,13 @@
 
       <!-- 4-Step Playbook for Every Topic -->
       <div class="card">
-        <h2>🧭 คู่มือ 4 ขั้นตอนวิธีแก้โจทย์ทุกแนว (Step-by-Step Playbook)</h2>
-        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted)">ถ้าเจอโจทย์แล้วเริ่มไม่ถูก ให้ไล่ทำตาม 4 ขั้นตอนนี้ทีละขั้น (และในแท็บที่ 4 มีปุ่ม <strong>💡 ขอคำใบ้ทีละขั้น</strong> ให้ครบทุกข้อทั้ง 24 ข้อ!)</p>
+        <div class="hero-top" style="align-items:center;margin-bottom:8px">
+          <div>
+            <h2 style="margin-bottom:4px">🧭 คู่มือ 4 ขั้นตอนวิธีแก้โจทย์ทุกแนว (Step-by-Step Playbook)</h2>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted)">ถ้าเจอโจทย์แล้วเริ่มไม่ถูก ให้ไล่ทำตาม 4 ขั้นตอนนี้ทีละขั้น หรือกดดูภาพตัวอย่างวิธีทำละเอียดแบบชี้ที่มาทุกตัวเลข</p>
+          </div>
+          <button id="jump-to-examples" class="btn primary" type="button">📐 ดูตัวอย่างวิธีทำละเอียด 7 แนว →</button>
+        </div>
         <div class="grid-2">
           <div>
             <h3 style="margin-top:0;color:var(--c1)">เรื่องที่ 1: สามแรง (6 ข้อ)</h3>
@@ -998,7 +1345,30 @@
       </div>
     </section>
 
-    <!-- ================= TAB 2: FLASHCARDS ================= -->
+    <!-- ================= TAB 2: WORKED EXAMPLES ================= -->
+    <section id="panel-examples" class="panel">
+      <div class="card">
+        <div class="hero-top" style="align-items:center">
+          <div>
+            <h2>📐 ตัวอย่างวิธีทำละเอียด 7 แนว (พร้อมภาพชี้ที่มาทุกตัวเลข)</h2>
+            <p style="margin:0;font-size:0.87rem;color:var(--muted)">แสดงให้ดูชัดๆ ว่า <strong>เอาตัวเลข/มุม/ระยะแต่ละค่ามาจากไหน</strong> ปักจุดหมุนตรงไหน และคิดทีละขั้นอย่างไร พร้อมปุ่มเปิดดูสูตรได้ทันที</p>
+          </div>
+          <div class="hero-actions">
+            <button id="open-formula-from-ex" class="btn formula-btn" type="button">📖 เปิดคลังสูตรเทียบดู</button>
+          </div>
+        </div>
+        <div class="filter-row" id="ex-filter-row">
+          <button class="filter-btn active" data-exfilter="all" type="button">ทั้งหมด (7 แนว)</button>
+          <button class="filter-btn" data-exfilter="three_forces" type="button">สามแรง (2 แนว)</button>
+          <button class="filter-btn" data-exfilter="rotation" type="button">สมดุลต่อการหมุน (3 แนว)</button>
+          <button class="filter-btn" data-exfilter="lever" type="button">คาน (1 แนว)</button>
+          <button class="filter-btn" data-exfilter="couple" type="button">แรงคู่ควบ (1 แนว)</button>
+        </div>
+      </div>
+      <div id="examples-container"></div>
+    </section>
+
+    <!-- ================= TAB 3: FLASHCARDS ================= -->
     <section id="panel-flashcards" class="panel">
       <div class="card">
         <div class="hero-top" style="align-items:center">
@@ -1137,6 +1507,7 @@
               <button class="mode-btn active" data-mode="practice" type="button">โหมดติว (ตรวจทันที)</button>
               <button class="mode-btn" data-mode="exam" type="button">โหมดสอบจริง</button>
             </div>
+            <button id="open-formula-from-quiz" class="btn formula-btn" type="button">📖 เปิดดูสูตร</button>
             <button id="toggle-all-hints" class="btn hint-btn" type="button">💡 เปิดคำใบ้ทุกข้อ</button>
             <button id="submit-exam" class="btn primary" type="button" style="display:none">ส่งข้อสอบตรวจคะแนน</button>
             <button id="reset-quiz" class="btn" type="button">เริ่มทำใหม่</button>
@@ -1163,6 +1534,28 @@
     </footer>
   </div>
 
+  <!-- FLOATING FORMULA BUTTON & SLIDE-OVER DRAWER -->
+  <button id="open-formula-fab" class="formula-fab" type="button" aria-label="เปิดดูสูตรฟิสิกส์">📖 สูตรฟิสิกส์</button>
+  <div id="formula-backdrop" class="formula-backdrop" aria-hidden="true"></div>
+  <aside id="formula-drawer" class="formula-drawer" role="dialog" aria-modal="true" aria-label="คลังสูตรฟิสิกส์ สมดุลกล">
+    <div class="fd-head">
+      <div>
+        <h2>📖 คลังสูตรฟิสิกส์ สมดุลกล</h2>
+        <div style="font-size:0.78rem;color:var(--muted)">เปิดดูเทียบระหว่างทำโจทย์ได้ทุกหน้า (กด Esc เพื่อปิด)</div>
+      </div>
+      <button id="close-formula-drawer" class="btn" type="button" style="padding:6px 11px">✕ ปิด</button>
+    </div>
+    <div class="fd-tabs" id="fd-tabs">
+      <button class="fd-tab active" data-ftopic="all" type="button">ทั้งหมด</button>
+      <button class="fd-tab" data-ftopic="three_forces" type="button">สามแรง</button>
+      <button class="fd-tab" data-ftopic="rotation" type="button">สมดุลหมุน</button>
+      <button class="fd-tab" data-ftopic="lever" type="button">คาน</button>
+      <button class="fd-tab" data-ftopic="couple" type="button">แรงคู่ควบ</button>
+      <button class="fd-tab" data-ftopic="trig" type="button">ตรีโกณ &amp; หน่วย</button>
+    </div>
+    <div class="fd-body" id="fd-body"></div>
+  </aside>
+
   <script>
     // ==================== THEME TOGGLE ====================
     const root = document.documentElement;
@@ -1181,18 +1574,156 @@
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = {
       guide: document.getElementById('panel-guide'),
+      examples: document.getElementById('panel-examples'),
       flashcards: document.getElementById('panel-flashcards'),
       simulators: document.getElementById('panel-simulators'),
       quiz: document.getElementById('panel-quiz')
     };
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
-        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === target));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function switchToTab(target) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+      Object.entries(panels).forEach(([k, el]) => {
+        if (el) el.classList.toggle('active', k === target);
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchToTab(btn.dataset.tab));
     });
+
+    // ==================== FORMULA DRAWER ====================
+    const formulaCatalog = [
+      {
+        topic: 'three_forces', badge: 'สามแรง', color: 'var(--c1)',
+        title: '1. แตกแรงเข้าแกน X และ Y',
+        eq: 'ΣFx = 0  (แรงซ้าย = แรงขวา)\nΣFy = 0  (แรงขึ้น = แรงลง)',
+        when: 'ใช้เมื่อโจทย์มีแรงเสียดทาน (fs), เชือกสมมาตร หรืออยากเช็กคำตอบให้ชัวร์',
+        vars: 'แตกแรงใกล้/ชิดมุมใช้ cosθ • แตกแรงไกล/ไม่ชิดมุมใช้ sinθ'
+      },
+      {
+        topic: 'three_forces', badge: 'สามแรง', color: 'var(--c1)',
+        title: '2. ทฤษฎีของลามิ (Lami’s Theorem)',
+        eq: 'F₁ / sin(α) = F₂ / sin(β) = F₃ / sin(γ)',
+        when: 'ใช้เมื่อแรง 3 แรงพุ่งออกจากจุดร่วมเดียวกัน และรู้มุมรอบจุดนั้น (เร็วกว่าแตกแรงมาก!)',
+        vars: 'α, β, γ คือ มุมตรงข้าม ของแรง F₁, F₂, F₃ ตามลำดับ • สูตรลัด: ถ้ามุมทั้ง 3 = 120° เท่ากัน ⇒ F₁ = F₂ = F₃'
+      },
+      {
+        topic: 'three_forces', badge: 'สามแรง', color: 'var(--c1)',
+        title: '3. ทฤษฎีสามเหลี่ยมแทนแรง',
+        eq: 'F₁ / ด้าน₁ = F₂ / ด้าน₂ = F₃ / ด้าน₃',
+        when: 'ใช้เมื่อโจทย์ไม่บอกมุม แต่บอก "ความยาวด้าน" เช่น คานยันกำแพง, เชือกผูกผนัง 3–4–5',
+        vars: 'จับคู่แรงแต่ละตัวกับด้านของสามเหลี่ยมที่ ขนาน หรือ ตั้งฉาก กับแนวแรงนั้น'
+      },
+      {
+        topic: 'rotation', badge: 'สมดุลหมุน', color: 'var(--c2)',
+        title: '4. โมเมนต์ของแรง และสมดุลต่อการหมุน',
+        eq: 'M = F × ℓ\nΣMทวน = ΣMตาม',
+        when: 'ใช้ทุกข้อที่มีการหมุน คาน บันได กล่องล้ม และบานพับ',
+        vars: 'F = แรง (N) • ℓ = ระยะจากจุดหมุนมา ตั้งฉาก แนวแรง (m) • ถ้าแนวแรงผ่านจุดหมุน ℓ = 0 ⇒ M = 0 (ตัดทิ้งได้เลย!)'
+      },
+      {
+        topic: 'rotation', badge: 'สมดุลหมุน', color: 'var(--c2)',
+        title: '5. กล่อง/ตู้เย็น กำลังจะล้ม vs ไถล',
+        eq: 'ล้มพอดี (รอบขอบล่าง A): Fแนวนอน × h = mg × (กว้างฐาน / 2)\nไถลพอดี: fs,max = μs × N   (โดย N = mg ถ้าแรงผลักแนวราบ)',
+        when: 'ใช้กับโจทย์ผลักกล่อง/ตู้เย็นว่าล้มหรือไถล หรือหาความกว้างฐาน x',
+        vars: 'ขณะกำลังจะล้ม แรง N เลื่อนไปที่ขอบล่างฝั่งที่จะล้ม (จุด A) ทำให้ M ของ N และ fs = 0 • ค่าแรงฝั่งไหนน้อยกว่า สิ่งนั้นเกิดก่อน!'
+      },
+      {
+        topic: 'rotation', badge: 'สมดุลหมุน', color: 'var(--c2)',
+        title: '6. บันไดพิงกำแพงเกลี้ยง',
+        eq: 'ΣFy = 0: NA = Wบันได + Wคน\nΣFx = 0: NB = f = μs × NA (ขณะกำลังจะไถล)\nΣMA = 0: NB × สูงผนัง = Σ(W × ระยะแนวนอนจากฐาน A)',
+        when: 'ใช้กับโจทย์บันไดพิงกำแพงเรียบ/เกลี้ยง (ไม่มีแรงเสียดทานที่กำแพง)',
+        vars: 'ปักจุดหมุนที่ฐาน A ตัด NA, f ทิ้ง • ระยะแนวนอนของบันได = ฐาน/2 • ระยะแนวนอนของคนปีน x = x·cosθ = x·(ฐาน/ยาวบันได)'
+      },
+      {
+        topic: 'rotation', badge: 'สมดุลหมุน', color: 'var(--c2)',
+        title: '7. คานยึดบานพับผูกเส้นลวด',
+        eq: 'ΣMA = 0: (T · sinθ) × L = Σ(W × ระยะจากบานพับ A)\nΣFx = 0: Rx = T · cosθ',
+        when: 'ใช้เมื่อปลายหนึ่งยึดบานพับติดผนัง อีกปลายผูกเชือก/ลวดเอียง',
+        vars: 'ปักจุดหมุนที่บานพับ A ตัด Rx, Ry และ T·cosθ ทิ้งทันที • เหลือแค่ T·sinθ ที่ตั้งฉากคาน!'
+      },
+      {
+        topic: 'lever', badge: 'คาน', color: 'var(--c3)',
+        title: '8. คานสมดุล & 2 คนแบกคาน',
+        eq: 'ΣMทวน = ΣMตาม  (รอบจุดหมุนหรือรอบคนแรก)\nΣFy = 0: FA + FB = Wคาน + Wน้ำหนักทั้งหมด',
+        when: 'ใช้กับโจทย์คานเบา คานสม่ำเสมอ คานไม่สม่ำเสมอ และ 2 คนแบกกระดาน',
+        vars: 'คานเบา = ไม่คิดน้ำหนักคาน • คานสม่ำเสมอ = ใส่น้ำหนักคานที่กึ่งกลาง L/2 เสมอ! • วัดระยะจากจุดหมุน ไม่ใช่จากปลายคาน'
+      },
+      {
+        topic: 'couple', badge: 'แรงคู่ควบ', color: 'var(--c4)',
+        title: '9. โมเมนต์ของแรงคู่ควบ (Couple Force)',
+        eq: 'แรงตั้งฉาก:  Mc = F × D\nแรงเอียงมุม θ กับแท่งยาว L:  Mc = F × L × sinθ\nสมดุล 2 คู่:  F₁D₁ = F₂D₂',
+        when: 'ใช้เมื่อมี 2 แรงขนาดเท่ากัน ทิศตรงข้าม แนวแรงขนานกัน (เช่น หมุนพวงมาลัย ไขควง)',
+        vars: 'F = แรงแค่ ข้างเดียว (ห้ามคูณ 2!) • D = ระยะตั้งฉากระหว่างแนวแรง (พวงมาลัยใช้ เส้นผ่านศูนย์กลาง เต็มๆ ห้ามหาร 2!) • โมเมนต์คงที่รอบทุกจุด'
+      },
+      {
+        topic: 'trig', badge: 'ตรีโกณ & หน่วย', color: 'var(--primary)',
+        title: '10. ค่าตรีโกณมิติ & มุมป้าน (ใช้ทุกข้อ!)',
+        eq: '30°: sin = 1/2, cos = √3/2      |  60°: sin = √3/2, cos = 1/2\n37°: sin = 3/5, cos = 4/5       |  53°: sin = 4/5, cos = 3/5\n45°: sin = cos = √2/2\nมุมป้าน: sin(180°−θ) = sinθ  →  sin127° = 4/5, sin143° = 3/5, sin120° = √3/2, sin150° = 1/2',
+        when: 'ใช้ตอนแตกแรง ลามิ และหาสามเหลี่ยมมุมฉาก',
+        vars: 'พีทาโกรัสยอดฮิต: 3–4–5, 6–8–10, 5–12–13'
+      },
+      {
+        topic: 'trig', badge: 'ตรีโกณ & หน่วย', color: 'var(--primary)',
+        title: '11. แปลงหน่วยก่อนคำนวณทุกครั้ง',
+        eq: 'น้ำหนัก: W = m × g  (g = 10 m/s²)\nความยาว: cm → m หาร 100  (เช่น 40 cm = 0.4 m)',
+        when: 'เช็กเป็นขั้นตอนแรกสุดก่อนแทนสูตรทุกข้อ!',
+        vars: 'มวล (kg) ต้องคูณ 10 เป็นนิวตัน (N) เสมอ ยกเว้นตัด g กันได้ทั้งสองข้าง'
+      }
+    ];
+
+    let activeFormulaTopic = 'all';
+    const formulaDrawer = document.getElementById('formula-drawer');
+    const formulaBackdrop = document.getElementById('formula-backdrop');
+
+    function renderFormulas() {
+      const body = document.getElementById('fd-body');
+      const items = activeFormulaTopic === 'all'
+        ? formulaCatalog
+        : formulaCatalog.filter(f => f.topic === activeFormulaTopic || f.topic === 'trig');
+      body.innerHTML = items.map(f => `
+        <div class="fd-card" style="border-left-color:${f.color}">
+          <div class="fd-card-head">
+            <span class="fd-title">${f.title}</span>
+            <span class="badge">${f.badge}</span>
+          </div>
+          <div class="fd-eq">${f.eq}</div>
+          <div class="fd-meta">
+            <div><strong>ใช้ตอนไหน:</strong> ${f.when}</div>
+            <div style="margin-top:3px"><strong>จำให้แม่น:</strong> ${f.vars}</div>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.fd-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ftopic === activeFormulaTopic);
+      });
+    }
+
+    function openFormulaDrawer(topic = 'all') {
+      activeFormulaTopic = topic;
+      renderFormulas();
+      formulaDrawer.classList.add('open');
+      formulaBackdrop.classList.add('open');
+    }
+
+    function closeFormulaDrawer() {
+      formulaDrawer.classList.remove('open');
+      formulaBackdrop.classList.remove('open');
+    }
+
+    document.getElementById('open-formula-top').addEventListener('click', () => openFormulaDrawer('all'));
+    document.getElementById('open-formula-fab').addEventListener('click', () => openFormulaDrawer('all'));
+    document.getElementById('close-formula-drawer').addEventListener('click', closeFormulaDrawer);
+    formulaBackdrop.addEventListener('click', closeFormulaDrawer);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && formulaDrawer.classList.contains('open')) closeFormulaDrawer();
+    });
+    document.getElementById('fd-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.fd-tab');
+      if (!btn) return;
+      activeFormulaTopic = btn.dataset.ftopic;
+      renderFormulas();
+    });
+    renderFormulas();
 
     // ==================== 6 TRAPS CHECKLIST ====================
     const traps = [
@@ -2084,10 +2615,10 @@
       });
     }
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
         renderQuiz();
       });
     });
@@ -2131,6 +2662,1008 @@
       renderQuiz();
     });
 
+    // ==================== WORKED EXAMPLES (7 DETAILED STEP-BY-STEP) ====================
+    const workedExamples = [
+      {
+        id: 1,
+        topic: 'three_forces',
+        topicName: 'เรื่องที่ 1: สามแรง',
+        ref: 'ตรงแนวชีทหน้า 133 ข้อ 4 & เชือก 2 เส้น',
+        title: 'ตัวอย่างที่ 1: เชือก 2 เส้นทำมุม 37° และ 53° กับเพดาน (วิธีทฤษฎีลามิ)',
+        problem: 'แขวนวัตถุมวล <span class="src-chip c-green">10 kg</span> ด้วยเชือกเบา 2 เส้นกับเพดาน โดยเชือกซ้าย T₁ ทำมุม <span class="src-chip c-blue">37°</span> กับเพดาน และเชือกขวา T₂ ทำมุม <span class="src-chip c-red">53°</span> กับเพดาน จงหาแรงตึงเชือก <span class="src-chip c-red">T₁</span> และ <span class="src-chip c-blue">T₂</span> (กำหนด g = 10 m/s²)',
+        svgCaption: 'ภาพชี้ที่มา: ลากเส้นประแนวนอนผ่านปมเชือก O ใช้มุมแย้ง + 90° หามุมตรงข้ามของแต่ละแรง',
+        svg: `
+          <svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m1-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m1-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m1-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+            </defs>
+            <!-- Ceiling -->
+            <line x1="70" y1="36" x2="560" y2="36" stroke="var(--text)" stroke-width="4"/>
+            <line x1="90" y1="36" x2="104" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="140" y1="36" x2="154" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="190" y1="36" x2="204" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="240" y1="36" x2="254" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="290" y1="36" x2="304" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="340" y1="36" x2="354" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="390" y1="36" x2="404" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="440" y1="36" x2="454" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="490" y1="36" x2="504" y2="24" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="540" y="26" font-size="11" fill="var(--muted)" text-anchor="end">เพดาน</text>
+
+            <!-- Horizontal dashed helper through knot O -->
+            <line x1="125" y1="172" x2="495" y2="172" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6,5"/>
+            <text x="498" y="166" font-size="11" fill="var(--muted)">เส้นประแนวนอน (ช่วยหามุมแย้ง)</text>
+
+            <!-- Ropes -->
+            <line x1="310" y1="172" x2="130" y2="36" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3" opacity="0.45"/>
+            <line x1="310" y1="172" x2="412" y2="36" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="4,3" opacity="0.45"/>
+
+            <!-- Force vectors radiating from knot O(310,172) -->
+            <line x1="310" y1="172" x2="188" y2="80" stroke="#dc2626" stroke-width="4" marker-end="url(#m1-red)"/>
+            <line x1="310" y1="172" x2="386" y2="71" stroke="#2563eb" stroke-width="4" marker-end="url(#m1-blue)"/>
+            <line x1="310" y1="172" x2="310" y2="255" stroke="#16a34a" stroke-width="4" marker-end="url(#m1-green)"/>
+
+            <!-- Right angle marker between T1 and T2 -->
+            <path d="M294 160 L306 144 L322 156" fill="none" stroke="#16a34a" stroke-width="2"/>
+            <!-- Ceiling alternate angles -->
+            <text x="164" y="55" font-size="12" font-weight="700" fill="#2563eb">37°</text>
+            <text x="372" y="55" font-size="12" font-weight="700" fill="#dc2626">53°</text>
+            <text x="242" y="166" font-size="12" font-weight="700" fill="#2563eb">37° (แย้ง)</text>
+            <text x="330" y="166" font-size="12" font-weight="700" fill="#dc2626">53° (แย้ง)</text>
+
+            <!-- Angle arcs around O -->
+            <path d="M276 146 A42 42 0 0 0 310 214" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <path d="M310 214 A42 42 0 0 0 335 138" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+
+            <!-- Knot & Mass -->
+            <circle cx="310" cy="172" r="6" fill="var(--text)"/>
+            <text x="295" y="191" font-size="11" font-weight="700" fill="var(--text)">O</text>
+            <rect x="280" y="262" width="60" height="32" rx="6" fill="var(--surface)" stroke="#16a34a" stroke-width="2.2"/>
+            <text x="310" y="283" font-size="13" font-weight="800" fill="#16a34a" text-anchor="middle">10 kg</text>
+
+            <!-- Force labels -->
+            <rect x="122" y="64" width="54" height="24" rx="6" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="149" y="80" font-size="13" font-weight="800" fill="#dc2626" text-anchor="middle">T₁ = ?</text>
+            <rect x="394" y="54" width="54" height="24" rx="6" fill="var(--surface)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="421" y="70" font-size="13" font-weight="800" fill="#2563eb" text-anchor="middle">T₂ = ?</text>
+
+            <!-- Callout boxes explaining where each opposite angle comes from -->
+            <rect x="236" y="76" width="122" height="36" rx="7" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="297" y="92" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">มุมตรงข้าม W = 90°</text>
+            <text x="297" y="106" font-size="10" fill="var(--muted)" text-anchor="middle">(180° − 37° − 53° = 90°)</text>
+
+            <rect x="22" y="198" width="222" height="44" rx="8" fill="var(--surface)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="133" y="216" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">มุมตรงข้าม T₂ = 90° + 37° = 127°</text>
+            <text x="133" y="233" font-size="10.5" fill="var(--muted)" text-anchor="middle">sin 127° = sin(180°−53°) = 4/5</text>
+
+            <rect x="380" y="198" width="234" height="44" rx="8" fill="var(--surface)" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="497" y="216" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">มุมตรงข้าม T₁ = 90° + 53° = 143°</text>
+            <text x="497" y="233" font-size="10.5" fill="var(--muted)" text-anchor="middle">sin 143° = sin(180°−37°) = 3/5</text>
+
+            <rect x="355" y="262" width="190" height="32" rx="7" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="450" y="282" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="middle">W = mg = 10 × 10 = 100 N</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'W = 100 N', color: 'c-green', from: 'แปลงมวล 10 kg เป็นน้ำหนักด้วย W = m×g = 10×10' },
+          { chip: 'มุมตรงข้าม W = 90°', color: 'c-green', from: 'สามเหลี่ยมบนเพดาน 180° − 37° − 53° = 90° (ได้ sin 90° = 1)' },
+          { chip: 'มุมตรงข้าม T₁ = 143°', color: 'c-red', from: 'มุมแย้งขวา 53° บวกมุมฉากลงล่าง 90° → 90°+53° = 143° (sin 143° = 3/5)' },
+          { chip: 'มุมตรงข้าม T₂ = 127°', color: 'c-blue', from: 'มุมแย้งซ้าย 37° บวกมุมฉากลงล่าง 90° → 90°+37° = 127° (sin 127° = 4/5)' }
+        ],
+        steps: [
+          {
+            title: 'แปลงมวลเป็นน้ำหนัก (N) และวาดแรง 3 แรงพุ่งออกจากจุด O',
+            formulaTopic: 'trig',
+            why: 'ในสูตรฟิสิกส์แรงทุกตัวต้องเป็นหน่วยนิวตัน (N) ก่อนเสมอ และลามิจะใช้ได้เมื่อลูกศรแรงทั้ง 3 พุ่งออกจากปมเชือก O ร่วมกัน',
+            math: [
+              '<span class="src-chip c-green">W</span> = m × g = 10 × 10 = <span class="src-chip c-green">100 N</span> (ชี้ลงแนวดิ่ง)'
+            ],
+            note: 'เช็กให้ชัวร์ว่าทั้ง T₁, T₂ และ W พุ่งออกจากจุด O ทั้ง 3 เส้น'
+          },
+          {
+            title: 'หามุมตรงข้ามของแรงแต่ละตัว (ด้วยเส้นประแนวนอน)',
+            formulaTopic: 'trig',
+            why: 'ลากเส้นประแนวนอนผ่านจุด O จะได้มุมแย้ง 37° (ซ้าย) และ 53° (ขวา) แล้วบวกกับมุมฉาก 90° ที่ลงไปหา W',
+            math: [
+              '• มุมตรงข้าม <span class="src-chip c-green">W</span> = 180° − 37° − 53° = <span class="src-chip c-green">90°</span>',
+              '• มุมตรงข้าม <span class="src-chip c-red">T₁</span> (อยู่ฝั่งขวา) = 90° + 53° = <span class="src-chip c-red">143°</span>',
+              '• มุมตรงข้าม <span class="src-chip c-blue">T₂</span> (อยู่ฝั่งซ้าย) = 90° + 37° = <span class="src-chip c-blue">127°</span>',
+              'เช็กผลรวมรอบจุด O: 90° + 143° + 127° = 360° ✓ (ครบพอดี!)'
+            ]
+          },
+          {
+            title: 'ตั้งสมการทฤษฎีของลามิ และแปลงค่า sin มุมป้าน',
+            formulaTopic: 'three_forces',
+            why: 'ใช้สูตรแรงหารด้วย sin มุมตรงข้าม แล้วแปลงมุมป้านด้วยกฎ sin(180° − θ) = sin θ',
+            math: [
+              '<span class="src-chip c-red">T₁</span> / sin(<span class="src-chip c-red">143°</span>) = <span class="src-chip c-blue">T₂</span> / sin(<span class="src-chip c-blue">127°</span>) = <span class="src-chip c-green">100</span> / sin(<span class="src-chip c-green">90°</span>)',
+              'แปลงมุม: sin 143° = sin 37° = <span class="src-chip c-red">3/5</span> • sin 127° = sin 53° = <span class="src-chip c-blue">4/5</span> • sin 90° = <span class="src-chip c-green">1</span>',
+              'ได้อัตราส่วนตั้งต้น: <span class="src-chip c-green">100 / 1 = 100</span>'
+            ]
+          },
+          {
+            title: 'จับคู่ทีละตัว ย้ายข้างคูณหาค่า T₁ และ T₂',
+            formulaTopic: 'three_forces',
+            why: 'จับคู่ตัวที่ต้องการหากับอัตราส่วนที่รู้ค่าแล้ว (= 100) แล้วย้ายตัวส่วนขึ้นไปคูณ',
+            math: [
+              'หา T₁:  T₁ / (3/5) = 100  ⇒  <span class="src-chip c-red">T₁</span> = 100 × (3/5) = <span class="src-chip c-red">60 N</span>',
+              'หา T₂:  T₂ / (4/5) = 100  ⇒  <span class="src-chip c-blue">T₂</span> = 100 × (4/5) = <span class="src-chip c-blue">80 N</span>'
+            ],
+            note: 'เช็กเซนส์: เชือก T₂ ทำมุม 53° (ชันกว่า T₁) จึงรับแรงมากกว่า (80 N > 60 N) ถูกต้อง 100%!'
+          }
+        ],
+        answer: 'คำตอบ: แรงตึงเชือก T₁ = 60 N และ T₂ = 80 N'
+      },
+      {
+        id: 2,
+        topic: 'three_forces',
+        topicName: 'เรื่องที่ 1: สามแรง',
+        ref: 'ตรงชีทหน้า 134 ข้อ 7 เป๊ะ!',
+        title: 'ตัวอย่างที่ 2: คานเบายันกำแพงผูกเชือก (วิธีสามเหลี่ยมแทนแรง)',
+        problem: 'คานเบา AB ยาว <span class="src-chip c-blue">3 m</span> ปลาย A ยันกำแพงเรียบในแนวระดับ ปลาย B ผูกเชือกเบายึดติดกำแพงที่จุด C เหนือจุด A ขึ้นไป <span class="src-chip c-green">4 m</span> และแขวนน้ำหนัก <span class="src-chip c-green">40 N</span> ที่ปลาย B จงหาแรงตึงเชือก <span class="src-chip c-red">T</span> และแรงที่กำแพงยันคาน <span class="src-chip c-blue">N_A</span>',
+        svgCaption: 'ภาพชี้ที่มา: ฝั่งซ้ายหาด้านเอียง 5 m ด้วยพีทาโกรัส → ฝั่งขวาจับคู่แรงแต่ละตัวกับด้านที่ขนานกัน',
+        svg: `
+          <svg viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+            </defs>
+            <!-- Left Panel Label -->
+            <text x="155" y="22" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">① ภาพโจทย์จริง (ดูด้าน 3–4–5)</text>
+            <!-- Wall -->
+            <rect x="44" y="34" width="18" height="236" fill="var(--border)" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="53" y="138" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle" transform="rotate(-90 53 138)">ผนัง AC = 4 m</text>
+            <circle cx="62" cy="48" r="4" fill="var(--text)"/>
+            <text x="71" y="51" font-size="12" font-weight="800" fill="var(--text)">C</text>
+
+            <!-- Beam AB -->
+            <line x1="62" y1="210" x2="197" y2="210" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+            <text x="68" y="200" font-size="12" font-weight="800" fill="var(--text)">A</text>
+            <text x="128" y="230" font-size="12" font-weight="800" fill="#2563eb" text-anchor="middle">คาน AB = 3 m</text>
+            <rect x="62" y="198" width="12" height="12" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+
+            <!-- Rope BC -->
+            <line x1="62" y1="48" x2="197" y2="210" stroke="#dc2626" stroke-width="3"/>
+            <rect x="132" y="76" width="138" height="36" rx="7" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="201" y="92" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">เชือก BC = 5 m</text>
+            <text x="201" y="106" font-size="10" fill="var(--muted)" text-anchor="middle">มาจาก √(3² + 4²) = 5</text>
+
+            <!-- Forces at B(197,210) -->
+            <line x1="197" y1="210" x2="144" y2="146" stroke="#dc2626" stroke-width="3.5" marker-end="url(#m2-red)"/>
+            <text x="132" y="154" font-size="13" font-weight="800" fill="#dc2626">T</text>
+            <line x1="197" y1="210" x2="262" y2="210" stroke="#2563eb" stroke-width="3.5" marker-end="url(#m2-blue)"/>
+            <text x="270" y="214" font-size="13" font-weight="800" fill="#2563eb">N_A</text>
+            <line x1="197" y1="210" x2="197" y2="274" stroke="#16a34a" stroke-width="3.5" marker-end="url(#m2-green)"/>
+            <text x="205" y="274" font-size="12.5" font-weight="800" fill="#16a34a">W = 40 N</text>
+            <circle cx="197" cy="210" r="5" fill="var(--text)"/>
+            <text x="205" y="200" font-size="12" font-weight="800" fill="var(--text)">B</text>
+
+            <!-- Middle Transition Arrow -->
+            <text x="330" y="142" font-size="11.5" font-weight="800" fill="var(--primary)" text-anchor="middle">จับคู่แรง ↔ ด้านขนาน</text>
+            <line x1="295" y1="154" x2="365" y2="154" stroke="var(--primary)" stroke-width="3" marker-end="url(#m2-blue)"/>
+
+            <!-- Right Panel Label -->
+            <text x="495" y="22" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">② สามเหลี่ยมแทนแรง (คล้ายกันเป๊ะ!)</text>
+            <!-- Force Triangle -->
+            <line x1="422" y1="54" x2="422" y2="210" stroke="#16a34a" stroke-width="4" marker-end="url(#m2-green)"/>
+            <line x1="422" y1="216" x2="546" y2="216" stroke="#2563eb" stroke-width="4" marker-end="url(#m2-blue)"/>
+            <line x1="552" y1="212" x2="428" y2="60" stroke="#dc2626" stroke-width="4" marker-end="url(#m2-red)"/>
+            <rect x="422" y="202" width="12" height="12" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+
+            <!-- Labels on Force Triangle -->
+            <rect x="364" y="106" width="52" height="40" rx="6" fill="var(--surface)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="390" y="123" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">40 N</text>
+            <text x="390" y="138" font-size="10.5" fill="var(--muted)" text-anchor="middle">ด้าน 4</text>
+
+            <rect x="444" y="226" width="90" height="24" rx="6" fill="var(--surface)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="489" y="242" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">N_A ↔ ด้าน 3</text>
+
+            <rect x="506" y="100" width="106" height="38" rx="6" fill="var(--surface)" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="559" y="116" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">T ↔ ด้าน 5</text>
+            <text x="559" y="131" font-size="10" fill="var(--muted)" text-anchor="middle">(ขนานเชือก BC)</text>
+
+            <!-- Ratio summary pill -->
+            <rect x="382" y="262" width="232" height="32" rx="8" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="498" y="282" font-size="12" font-weight="800" fill="var(--primary)" text-anchor="middle">T / 5 = N_A / 3 = 40 / 4 = 10</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'ด้านเชือก = 5 m', color: 'c-red', from: 'โจทย์ไม่ได้บอกตรงๆ → หาจากพีทาโกรัส √(3² + 4²) = √25 = 5 m' },
+          { chip: 'T ↔ 5 m', color: 'c-red', from: 'แรงตึงเชือก T พุ่งไปตามแนวเชือก BC ยาว 5 m' },
+          { chip: 'N_A ↔ 3 m', color: 'c-blue', from: 'แรงดันคาน N_A พุ่งแนวราบขนานกับคาน AB ยาว 3 m' },
+          { chip: 'W = 40 N ↔ 4 m', color: 'c-green', from: 'น้ำหนัก 40 N ชี้ลงแนวดิ่งขนานกับผนัง AC สูง 4 m' }
+        ],
+        steps: [
+          {
+            title: 'หาความยาวด้านที่ 3 ของสามเหลี่ยม (ความยาวเชือก BC)',
+            formulaTopic: 'trig',
+            why: 'โจทย์บอกแค่ความยาวคาน (3 m) กับความสูงผนัง (4 m) ไม่ได้บอกมุม จึงเหมาะกับ "วิธีสามเหลี่ยมแทนแรง" โดยต้องรู้ครบทั้ง 3 ด้านก่อน',
+            math: [
+              'ความยาวเชือก BC = √(AB² + AC²) = √(3² + 4²) = √(9 + 16) = √25 = <span class="src-chip c-red">5 m</span>'
+            ],
+            note: 'จำชุดเลขพีทาโกรัส 3–4–5 ไว้เลย ออกสอบบ่อยมาก ไม่ต้องเสียเวลาตั้งรูท!'
+          },
+          {
+            title: 'จับคู่ "แรง" กับ "ด้านที่ขนานกัน" ทั้ง 3 คู่',
+            formulaTopic: 'three_forces',
+            why: 'หลักการของสามเหลี่ยมแทนแรงคือ แรงที่ขนานกับด้านไหน ให้เอาความยาวด้านนั้นมาเป็นตัวหาร',
+            math: [
+              '• แนวเอียงเชือก: <span class="src-chip c-red">T</span> หารด้วย <span class="src-chip c-red">5</span>',
+              '• แนวราบคาน: <span class="src-chip c-blue">N_A</span> หารด้วย <span class="src-chip c-blue">3</span>',
+              '• แนวดิ่งผนัง: <span class="src-chip c-green">40 N</span> หารด้วย <span class="src-chip c-green">4</span>'
+            ]
+          },
+          {
+            title: 'ตั้งสมการอัตราส่วนเท่ากัน แล้วหาค่าตัวคูณกลาง',
+            formulaTopic: 'three_forces',
+            why: 'คู่ที่รู้ครบทั้งเศษและส่วนคือ 40 / 4 = 10 แปลว่าแรงทุกตัวมีค่าเป็น 10 เท่าของความยาวด้าน!',
+            math: [
+              '<span class="src-chip c-red">T / 5</span> = <span class="src-chip c-blue">N_A / 3</span> = <span class="src-chip c-green">40 / 4</span> = <span class="src-chip c-green">10</span>'
+            ]
+          },
+          {
+            title: 'คูณไขว้หาค่า T และ N_A',
+            formulaTopic: 'three_forces',
+            why: 'นำตัวส่วนของแต่ละแรงไปคูณกับ 10 ได้คำตอบทันทีในบรรทัดเดียว',
+            math: [
+              'หา T:   T / 5 = 10   ⇒  <span class="src-chip c-red">T</span> = 5 × 10 = <span class="src-chip c-red">50 N</span>',
+              'หา N_A: N_A / 3 = 10 ⇒  <span class="src-chip c-blue">N_A</span> = 3 × 10 = <span class="src-chip c-blue">30 N</span>'
+            ]
+          }
+        ],
+        answer: 'คำตอบ: แรงตึงเชือก T = 50 N และแรงปฏิกิริยาที่กำแพง N_A = 30 N'
+      },
+      {
+        id: 3,
+        topic: 'rotation',
+        topicName: 'เรื่องที่ 2: สมดุลต่อการหมุน',
+        ref: 'ตรงชีทหน้า 150 ข้อ 7 + หน้า 149 ข้อ 6',
+        title: 'ตัวอย่างที่ 3: ผลักตู้เย็น/กล่อง — เช็กไถล & หาความกว้างฐาน x เพื่อไม่ให้ล้ม',
+        problem: 'ออกแรงแนวราบ <span class="src-chip c-blue">F = 160 N</span> ผลักตู้เย็นมวล <span class="src-chip c-green">40 kg</span> ที่ความสูงจากพื้น <span class="src-chip c-blue">90 cm</span> บนพื้นที่มี <span class="src-chip c-orange">μs = 0.5</span> ตู้เย็นมีจุด C.G. อยู่กึ่งกลางฐาน จงหา: (ก) ตู้เย็นจะ <strong>ไถล</strong> หรือไม่? และ (ข) ฐานต้องกว้างอย่างน้อย <span class="src-chip c-green">x</span> กี่เซนติเมตรจึงจะ <strong>ไม่ล้ม</strong>?',
+        svgCaption: 'ภาพชี้ที่มา: ขณะกำลังจะล้ม ให้ย้ายจุดหมุน A และแรง N ไปที่ขอบล่างฝั่งขวา! ทำให้เหลือแค่ 2 แรงหมุนสวนกัน',
+        svg: `
+          <svg viewBox="0 0 640 325" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m3-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m3-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m3-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+              <marker id="m3-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+            </defs>
+            <!-- Floor -->
+            <line x1="40" y1="258" x2="600" y2="258" stroke="var(--text)" stroke-width="3.5"/>
+            <text x="595" y="274" font-size="11" fill="var(--muted)" text-anchor="end">พื้นฝืด μs = 0.5</text>
+
+            <!-- Fridge Box -->
+            <rect x="200" y="64" width="150" height="194" rx="8" fill="var(--surface)" stroke="var(--text)" stroke-width="2.5"/>
+            <line x1="200" y1="128" x2="350" y2="128" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="275" y="88" font-size="12" font-weight="700" fill="var(--muted)" text-anchor="middle">ตู้เย็น 40 kg</text>
+
+            <!-- Push Force F -->
+            <line x1="100" y1="124" x2="194" y2="124" stroke="#2563eb" stroke-width="4" marker-end="url(#m3-blue)"/>
+            <rect x="40" y="96" width="116" height="24" rx="6" fill="var(--surface)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="98" y="112" font-size="12" font-weight="800" fill="#2563eb" text-anchor="middle">F = 160 N</text>
+
+            <!-- Height h = 90 cm dashed dimension -->
+            <line x1="170" y1="124" x2="170" y2="258" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <line x1="162" y1="124" x2="178" y2="124" stroke="#2563eb" stroke-width="1.8"/>
+            <line x1="162" y1="258" x2="178" y2="258" stroke="#2563eb" stroke-width="1.8"/>
+            <rect x="66" y="176" width="98" height="36" rx="6" fill="var(--surface)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="115" y="191" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">h = 90 cm</text>
+            <text x="115" y="205" font-size="10" fill="var(--muted)" text-anchor="middle">(แขนของ F)</text>
+
+            <!-- CG and Weight W -->
+            <circle cx="275" cy="161" r="5" fill="#16a34a"/>
+            <text x="285" y="158" font-size="11" font-weight="800" fill="#16a34a">C.G. (กึ่งกลาง)</text>
+            <line x1="275" y1="161" x2="275" y2="246" stroke="#16a34a" stroke-width="3.8" marker-end="url(#m3-green)"/>
+            <text x="210" y="218" font-size="11.5" font-weight="800" fill="#16a34a">W = 40×10</text>
+            <text x="210" y="233" font-size="12" font-weight="800" fill="#16a34a">= 400 N</text>
+
+            <!-- Moment arm x/2 bracket -->
+            <line x1="275" y1="258" x2="275" y2="282" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,3"/>
+            <line x1="350" y1="258" x2="350" y2="282" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,3"/>
+            <line x1="275" y1="277" x2="350" y2="277" stroke="#16a34a" stroke-width="2.2"/>
+            <rect x="248" y="284" width="132" height="32" rx="6" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="314" y="298" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="middle">แขนของ W = x / 2</text>
+            <text x="314" y="311" font-size="9.5" fill="var(--muted)" text-anchor="middle">(ครึ่งหนึ่งของความกว้างฐาน x)</text>
+
+            <!-- Rotation direction indicators -->
+            <path d="M236 105 A26 26 0 0 1 286 105" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#m3-blue)"/>
+            <text x="261" y="122" font-size="10.5" font-weight="800" fill="#2563eb" text-anchor="middle">↻ F หมุนตามเข็ม</text>
+            <path d="M326 196 A24 24 0 0 0 296 184" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#m3-green)"/>
+            <text x="314" y="212" font-size="10" font-weight="800" fill="#16a34a" text-anchor="middle">↺ W ทวนเข็ม</text>
+
+            <!-- Pivot A at bottom right + N and fs passing through A -->
+            <line x1="350" y1="258" x2="350" y2="200" stroke="#dc2626" stroke-width="3.2" marker-end="url(#m3-red)"/>
+            <text x="360" y="206" font-size="12" font-weight="800" fill="#dc2626">N = 400 N</text>
+            <line x1="350" y1="258" x2="294" y2="258" stroke="#d97706" stroke-width="3.2" marker-end="url(#m3-orange)"/>
+            <text x="314" y="250" font-size="11" font-weight="800" fill="#d97706">fs</text>
+
+            <circle cx="350" cy="258" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="350" cy="258" r="3.5" fill="#dc2626"/>
+
+            <!-- Callout Box for Pivot A -->
+            <rect x="382" y="132" width="240" height="58" rx="9" fill="var(--surface)" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="502" y="150" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">⭐ จุดหมุน A (มุมล่างฝั่งที่จะล้ม)</text>
+            <text x="502" y="166" font-size="10.5" fill="var(--muted)" text-anchor="middle">กำลังจะล้ม → แรง N เลื่อนมาอยู่ที่จุด A</text>
+            <text x="502" y="181" font-size="10.5" font-weight="700" fill="var(--text)" text-anchor="middle">ทั้ง N และ fs ผ่านจุด A → ตัดทิ้ง (M = 0)!</text>
+            <line x1="418" y1="190" x2="357" y2="250" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+            <!-- Callout Box for Sliding Check -->
+            <rect x="382" y="42" width="240" height="68" rx="9" fill="var(--surface)" stroke="#d97706" stroke-width="1.8"/>
+            <text x="502" y="61" font-size="11.5" font-weight="800" fill="#d97706" text-anchor="middle">เช็ก (ก) ตู้เย็นจะไถลหรือไม่?</text>
+            <text x="502" y="79" font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle">fs,max = μs·N = 0.5 × 400 = 200 N</text>
+            <text x="502" y="97" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">แรงผลัก 160 N &lt; 200 N ⇒ ไม่ไถล!</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'W = 400 N', color: 'c-green', from: 'มวลตู้เย็น 40 kg × g(10) = 400 N (ลงที่กึ่งกลาง C.G.)' },
+          { chip: 'N = 400 N', color: 'c-red', from: 'จาก ΣFy = 0 (แรงขึ้น N = แรงลง W = 400 N)' },
+          { chip: 'แขนของ W = x/2', color: 'c-green', from: 'จุด C.G. อยู่กึ่งกลางฐานกว้าง x → ห่างจากขอบจุดหมุน A = x ÷ 2' },
+          { chip: 'แขนของ F = 90 cm', color: 'c-blue', from: 'ระยะจากพื้น (จุดหมุน A) ขึ้นไปตั้งฉากแนวแรงผลัก F = 90 cm' }
+        ],
+        steps: [
+          {
+            title: 'แปลงมวลเป็นน้ำหนัก และหาแรงปฏิกิริยาตั้งฉาก N',
+            formulaTopic: 'trig',
+            why: 'ต้องรู้น้ำหนัก W ก่อนเพื่อนำไปหาทั้งแรงเสียดทานสูงสุด (เช็กไถล) และโมเมนต์กันล้ม',
+            math: [
+              '<span class="src-chip c-green">W</span> = mg = 40 × 10 = <span class="src-chip c-green">400 N</span>',
+              'แรงผลักเป็นแนวราบทั้งหมด ⇒ แนวแกน Y มีแค่ขึ้นกับลง: <span class="src-chip c-red">N = W = 400 N</span>'
+            ]
+          },
+          {
+            title: 'ตอบคำถาม (ก): เช็กว่าตู้เย็นจะ "ไถล" หรือไม่?',
+            formulaTopic: 'rotation',
+            why: 'วัตถุจะเริ่มไถลได้ก็ต่อเมื่อแรงผลัก F มากกว่าหรือเท่ากับแรงเสียดทานสถิตสูงสุด fs,max',
+            math: [
+              'fs,max = <span class="src-chip c-orange">μs</span> × <span class="src-chip c-red">N</span> = <span class="src-chip c-orange">0.5</span> × <span class="src-chip c-red">400</span> = <span class="src-chip c-orange">200 N</span>',
+              'เทียบกับแรงผลัก: <span class="src-chip c-blue">160 N</span> &lt; <span class="src-chip c-orange">200 N</span>  ⇒  <strong>ตู้เย็นยังไม่ไถล!</strong>'
+            ]
+          },
+          {
+            title: 'ตอบคำถาม (ข): ย้ายจุดหมุนไปมุมล่างขวา A แล้วตั้งสมการ "กำลังจะล้มพอดี"',
+            formulaTopic: 'rotation',
+            why: 'จุดสำคัญที่สุดของแนวนี้! ขณะกำลังจะพลิกล้ม แรง N จะเลื่อนมาอยู่ที่ขอบล่างจุด A ทำให้ N และ fs ผ่านจุดหมุน (M = 0 ตัดทิ้ง) เหลือแค่ W หมุนทวนเข็ม สู้กับ F หมุนตามเข็ม',
+            math: [
+              'ΣMทวน (กันล้ม) = ΣMตาม (ทำให้ล้ม)',
+              '<span class="src-chip c-green">W × (x / 2)</span> = <span class="src-chip c-blue">F × h</span>',
+              '<span class="src-chip c-green">400 × (x / 2)</span> = <span class="src-chip c-blue">160 × 90</span>'
+            ],
+            note: 'สังเกต: เราใช้ h = 90 cm ได้เลยโดยไม่ต้องแปลงเป็นเมตร เพราะทั้งสองข้างมีหน่วยความยาวคูณอยู่ฝั่งละตัว จะได้คำตอบ x เป็น cm ทันที!'
+          },
+          {
+            title: 'คิดเลขแก้สมการหาความกว้างฐาน x',
+            formulaTopic: 'rotation',
+            why: 'ตัด 400 ÷ 2 เหลือ 200 แล้วหารย้ายข้าง',
+            math: [
+              '200x = 14,400',
+              '<span class="src-chip c-green">x</span> = 14,400 / 200 = <span class="src-chip c-green">72 cm</span>'
+            ]
+          }
+        ],
+        answer: 'คำตอบ: (ก) ตู้เย็นไม่ไถล (160 N < 200 N) และ (ข) ฐานต้องกว้างอย่างน้อย x = 72 cm'
+      },
+      {
+        id: 4,
+        topic: 'rotation',
+        topicName: 'เรื่องที่ 2: สมดุลต่อการหมุน',
+        ref: 'ตรงชีทหน้า 151 ข้อ 9 เป๊ะ!',
+        title: 'ตัวอย่างที่ 4: บันไดพิงกำแพงเกลี้ยง — ชายปีนได้ไกลสุดกี่เมตร (x)?',
+        problem: 'บันไดสม่ำเสมอยาว <span class="src-chip c-purple">5 m</span> หนัก <span class="src-chip c-orange">100 N</span> พิงกำแพงเกลี้ยงโดยฐาน A ห่างกำแพง <span class="src-chip c-purple">3 m</span> พื้นมี <span class="src-chip c-orange">μs = 0.5</span> ชายหนัก <span class="src-chip c-blue">500 N</span> จะปีนขึ้นไปตามแนวบันไดได้ไกลสุด <span class="src-chip c-blue">x</span> กี่เมตร ก่อนบันไดจะไถล?',
+        svgCaption: 'ภาพชี้ที่มา: ปักจุดหมุนที่ฐาน A ตัด N_A, f ทิ้ง! แล้วดูแขนโมเมนต์ 3 ตัว (4 m, 1.5 m, และ x·3/5)',
+        svg: `
+          <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m4-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m4-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m4-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+              <marker id="m4-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+            </defs>
+            <!-- Smooth Wall on right -->
+            <rect x="430" y="28" width="20" height="236" fill="var(--border)" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="462" y="42" font-size="11.5" font-weight="800" fill="#dc2626">กำแพงเกลี้ยง</text>
+            <text x="462" y="57" font-size="10.5" fill="var(--muted)">(ไม่มีแรงเสียดทาน!)</text>
+
+            <!-- Floor -->
+            <line x1="40" y1="264" x2="540" y2="264" stroke="var(--text)" stroke-width="3.5"/>
+
+            <!-- Ladder from A(220,264) to B(430,64) -->
+            <line x1="220" y1="264" x2="430" y2="64" stroke="var(--text)" stroke-width="6.5" stroke-linecap="round"/>
+            <text x="415" y="54" font-size="12" font-weight="800" fill="var(--text)">B</text>
+            <text x="275" y="138" font-size="11.5" font-weight="800" fill="#7c3aed" transform="rotate(-43.5 275 138)">ยาวบันได 5 m (cosθ = 3/5)</text>
+
+            <!-- Height 4 m dimension on right -->
+            <line x1="488" y1="64" x2="488" y2="264" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <line x1="480" y1="64" x2="496" y2="64" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="480" y1="264" x2="496" y2="264" stroke="#dc2626" stroke-width="1.8"/>
+            <rect x="496" y="142" width="134" height="44" rx="7" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="563" y="160" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">สูง = 4 m (แขน N_B)</text>
+            <text x="563" y="176" font-size="10" fill="var(--muted)" text-anchor="middle">มาจาก √(5² − 3²) = 4</text>
+
+            <!-- NB at top B -->
+            <line x1="430" y1="64" x2="342" y2="64" stroke="#dc2626" stroke-width="4" marker-end="url(#m4-red)"/>
+            <rect x="200" y="34" width="176" height="26" rx="6" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="288" y="51" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">N_B = 300 N (↺ ทวนเข็ม)</text>
+
+            <!-- Ladder Weight at midpoint (325,164) -->
+            <circle cx="325" cy="164" r="4.5" fill="#d97706"/>
+            <line x1="325" y1="164" x2="325" y2="232" stroke="#d97706" stroke-width="3.6" marker-end="url(#m4-orange)"/>
+            <line x1="325" y1="234" x2="325" y2="292" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <text x="278" y="218" font-size="11" font-weight="800" fill="#d97706">บันได</text>
+            <text x="278" y="232" font-size="11.5" font-weight="800" fill="#d97706">100 N</text>
+
+            <!-- Person at 70% up ladder (367,124) -->
+            <circle cx="367" cy="106" r="8" fill="#2563eb"/>
+            <line x1="367" y1="124" x2="367" y2="220" stroke="#2563eb" stroke-width="3.8" marker-end="url(#m4-blue)"/>
+            <line x1="367" y1="222" x2="367" y2="318" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <text x="376" y="188" font-size="11.5" font-weight="800" fill="#2563eb">คน 500 N</text>
+            <text x="376" y="203" font-size="10.5" font-weight="700" fill="#2563eb">(↻ ตามเข็ม)</text>
+
+            <!-- Pivot A at (220,264) + NA and f -->
+            <line x1="220" y1="264" x2="220" y2="196" stroke="#16a34a" stroke-width="3.4" marker-end="url(#m4-green)"/>
+            <text x="150" y="205" font-size="11.5" font-weight="800" fill="#16a34a">N_A = 600 N</text>
+            <line x1="220" y1="264" x2="288" y2="264" stroke="#d97706" stroke-width="3.4" marker-end="url(#m4-orange)"/>
+            <text x="255" y="256" font-size="11" font-weight="800" fill="#d97706">f = 300 N</text>
+
+            <circle cx="220" cy="264" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="220" cy="264" r="3.5" fill="#dc2626"/>
+            <line x1="220" y1="264" x2="220" y2="322" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3,3"/>
+
+            <!-- Pivot Callout -->
+            <rect x="20" y="220" width="174" height="40" rx="7" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="107" y="237" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">⭐ ปักจุดหมุนที่ฐาน A</text>
+            <text x="107" y="252" font-size="10" fill="var(--muted)" text-anchor="middle">ตัด N_A และ f ทิ้ง (M = 0)</text>
+
+            <!-- Horizontal lever arm brackets at bottom -->
+            <line x1="220" y1="286" x2="325" y2="286" stroke="#d97706" stroke-width="2.2"/>
+            <text x="272" y="281" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">3÷2 = 1.5 m</text>
+
+            <line x1="220" y1="312" x2="367" y2="312" stroke="#2563eb" stroke-width="2.2"/>
+            <rect x="224" y="316" width="170" height="20" rx="5" fill="var(--surface)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="309" y="330" font-size="10.8" font-weight="800" fill="#2563eb" text-anchor="middle">แขนของคน = x·cosθ = x·(3/5)</text>
+
+            <!-- Base 3 m indicator -->
+            <text x="415" y="282" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="end">ฐานทั้งหมด = 3 m</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'สูงผนัง = 4 m', color: 'c-red', from: 'พีทาโกรัส √(5² − 3²) = 4 m (ใช้เป็นแขนโมเมนต์ตั้งฉากของ N_B)' },
+          { chip: 'N_A = 600 N', color: 'c-green', from: 'จาก ΣFy = 0: แรงขึ้น N_A = น้ำหนักบันได 100 + น้ำหนักคน 500' },
+          { chip: 'N_B = 300 N', color: 'c-red', from: 'จาก ΣFx = 0 ขณะกำลังจะไถล: N_B = fs,max = μs·N_A = 0.5 × 600' },
+          { chip: 'แขนบันได = 1.5 m', color: 'c-orange', from: 'บันไดสม่ำเสมอ C.G. อยู่กึ่งกลาง → ระยะแนวนอน = ฐาน 3 ÷ 2 = 1.5 m' },
+          { chip: 'แขนคน = x·(3/5)', color: 'c-blue', from: 'คนปีนตามแนวเอียง x → แตกเป็นระยะแนวนอนด้วย cosθ = ชิด/ฉาก = 3/5' }
+        ],
+        steps: [
+          {
+            title: 'หาความสูงผนังและ cosθ จากสามเหลี่ยมบันได',
+            formulaTopic: 'trig',
+            why: 'รู้บันไดยาว 5 m และฐานห่างผนัง 3 m ทำให้รู้ทั้งความสูงผนังและสัดส่วน cosθ สำหรับแตกแขนโมเมนต์',
+            math: [
+              'ความสูงผนัง = √(5² − 3²) = <span class="src-chip c-red">4 m</span>',
+              'cosθ = ฐาน / ยาวบันได = <span class="src-chip c-purple">3 / 5</span>'
+            ]
+          },
+          {
+            title: 'หา N_A และ N_B จากสมดุลแรง (ΣFy = 0 และ ΣFx = 0)',
+            formulaTopic: 'rotation',
+            why: 'กำแพงเกลี้ยงจึงไม่มีแรงเสียดทานที่จุด B! แนวแกน Y จึงมีแค่ N_A รับน้ำหนักทั้งหมด และแนวแกน X มีแค่ f ที่พื้นต้าน N_B',
+            math: [
+              'ΣFy = 0:  <span class="src-chip c-green">N_A</span> = 100 + 500 = <span class="src-chip c-green">600 N</span>',
+              'ขณะกำลังจะไถล f มีค่ามากสุด:  f = μs·N_A = 0.5 × 600 = 300 N',
+              'ΣFx = 0:  <span class="src-chip c-red">N_B</span> = f = <span class="src-chip c-red">300 N</span>'
+            ]
+          },
+          {
+            title: 'ปักจุดหมุนที่ฐาน A แล้วตั้งสมการโมเมนต์ ΣMทวน = ΣMตาม',
+            formulaTopic: 'rotation',
+            why: 'เลือกฐาน A เป็นจุดหมุนเพราะมี 2 แรง (N_A, f) ผ่านจุดนี้ จะตัดทิ้งหมด! เหลือแค่ N_B หมุนทวนเข็ม สู้กับน้ำหนักบันไดและน้ำหนักคนหมุนตามเข็ม',
+            math: [
+              'ΣMทวน = ΣMตาม',
+              '<span class="src-chip c-red">N_B × 4</span> = (<span class="src-chip c-orange">100 × 1.5</span>) + (<span class="src-chip c-blue">500 × x·(3/5)</span>)',
+              '<span class="src-chip c-red">300 × 4</span> = <span class="src-chip c-orange">150</span> + <span class="src-chip c-blue">300x</span>'
+            ],
+            note: 'สังเกตจุดนี้ให้แม่น! ระยะของคนต้องคูณ 3/5 เป็นระยะแนวนอน ห้ามเอา 500 × x เฉยๆ เพราะแรง 500 N ชี้ลงแนวดิ่ง ไม่ได้ตั้งฉากบันได!'
+          },
+          {
+            title: 'แก้สมการหาความยาวที่ปีนได้ไกลสุด x',
+            formulaTopic: 'rotation',
+            why: 'ย้าย 150 ไปลบ 1,200 แล้วหารด้วย 300',
+            math: [
+              '1,200 = 150 + 300x',
+              '1,050 = 300x',
+              '<span class="src-chip c-blue">x</span> = 1,050 / 300 = <span class="src-chip c-blue">3.5 m</span>'
+            ]
+          }
+        ],
+        answer: 'คำตอบ: ชายคนนี้ปีนบันไดขึ้นไปได้ไกลสุด x = 3.5 เมตร'
+      },
+      {
+        id: 5,
+        topic: 'rotation',
+        topicName: 'เรื่องที่ 2: สมดุลต่อการหมุน',
+        ref: 'ตรงชีทหน้า 151 ข้อ 10 เป๊ะ!',
+        title: 'ตัวอย่างที่ 5: คานสม่ำเสมอยึดบานพับผูกเส้นลวดเอียง',
+        problem: 'คานสม่ำเสมอ AB ยาว <span class="src-chip c-blue">4 m</span> หนัก <span class="src-chip c-orange">40 N</span> ปลาย A ยึดกับบานพับติดผนัง ปลาย B ผูกเส้นลวดยาว <span class="src-chip c-purple">5 m</span> โยงขึ้นผนังเหนือจุด A สูง <span class="src-chip c-green">3 m</span> และแขวนน้ำหนัก <span class="src-chip c-blue">280 N</span> ที่ปลาย B จงหาแรงตึงลวด <span class="src-chip c-purple">T</span> และแรงบานพับแนวราบ <span class="src-chip c-red">Rx</span>',
+        svgCaption: 'ภาพชี้ที่มา: ปักจุดหมุนที่บานพับ A ตัด Rx, Ry และ T·cosθ ทิ้งทั้งหมด! เหลือแค่ T·sinθ ดึงขึ้นตั้งฉากคาน',
+        svg: `
+          <svg viewBox="0 0 640 325" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m5-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m5-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m5-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+              <marker id="m5-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+              <marker id="m5-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+            </defs>
+            <!-- Wall -->
+            <rect x="66" y="24" width="20" height="278" fill="var(--border)" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="58" y="128" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="end">สูง 3 m</text>
+            <circle cx="86" cy="40" r="4" fill="var(--text)"/>
+            <text x="95" y="44" font-size="12" font-weight="800" fill="var(--text)">C</text>
+
+            <!-- Beam AB from (86,208) to (338,208), len=252 (63px/m) -->
+            <line x1="86" y1="208" x2="338" y2="208" stroke="var(--text)" stroke-width="7" stroke-linecap="round"/>
+            <text x="346" y="213" font-size="12" font-weight="800" fill="var(--text)">B</text>
+
+            <!-- Cable BC -->
+            <line x1="338" y1="208" x2="86" y2="40" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5,3"/>
+            <line x1="338" y1="208" x2="225" y2="133" stroke="#7c3aed" stroke-width="4" marker-end="url(#m5-purple)"/>
+            <text x="206" y="114" font-size="12" font-weight="800" fill="#7c3aed">ลวด 5 m (แรง T)</text>
+
+            <!-- Angle theta at B -->
+            <path d="M294 208 A44 44 0 0 1 302 184" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+            <text x="278" y="198" font-size="12" font-weight="800" fill="#7c3aed">θ</text>
+
+            <!-- Broken components of T at B -->
+            <line x1="338" y1="208" x2="338" y2="108" stroke="#16a34a" stroke-width="4" marker-end="url(#m5-green)"/>
+            <rect x="352" y="96" width="268" height="44" rx="8" fill="var(--surface)" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="486" y="114" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="middle">T·sinθ = T·(3/5) (ตั้งฉากคาน → ↺ ทวนเข็ม)</text>
+            <text x="486" y="131" font-size="10.5" fill="var(--muted)" text-anchor="middle">แขนโมเมนต์จากจุด A = ความยาวคานเต็ม 4 m</text>
+
+            <line x1="338" y1="208" x2="254" y2="208" stroke="#dc2626" stroke-width="3" stroke-dasharray="4,3" marker-end="url(#m5-red)"/>
+            <text x="290" y="226" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">T·cosθ (พุ่งผ่าน A → ตัดทิ้ง!)</text>
+
+            <!-- Beam Weight 40 N at midpoint (212,208) -->
+            <circle cx="212" cy="208" r="4.5" fill="#d97706"/>
+            <line x1="212" y1="208" x2="212" y2="268" stroke="#d97706" stroke-width="3.6" marker-end="url(#m5-orange)"/>
+            <text x="212" y="284" font-size="11.5" font-weight="800" fill="#d97706" text-anchor="middle">คาน 40 N (↻)</text>
+            <text x="212" y="298" font-size="10.5" fill="var(--muted)" text-anchor="middle">กึ่งกลาง = 2 m</text>
+
+            <!-- Hanging Mass 280 N at B(338,208) -->
+            <line x1="338" y1="208" x2="338" y2="274" stroke="#2563eb" stroke-width="4" marker-end="url(#m5-blue)"/>
+            <rect x="352" y="252" width="166" height="44" rx="8" fill="var(--surface)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="435" y="270" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">ของแขวน 280 N (↻)</text>
+            <text x="435" y="286" font-size="10.5" fill="var(--muted)" text-anchor="middle">แขนโมเมนต์จาก A = 4 m</text>
+
+            <!-- Hinge Pivot A(86,208) -->
+            <line x1="86" y1="208" x2="146" y2="208" stroke="#dc2626" stroke-width="3" marker-end="url(#m5-red)"/>
+            <text x="148" y="198" font-size="11" font-weight="800" fill="#dc2626">Rx</text>
+            <line x1="86" y1="208" x2="86" y2="152" stroke="#dc2626" stroke-width="3" marker-end="url(#m5-red)"/>
+            <text x="95" y="158" font-size="11" font-weight="800" fill="#dc2626">Ry</text>
+            <circle cx="86" cy="208" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="86" cy="208" r="3.5" fill="#dc2626"/>
+
+            <!-- Trig + Hinge Info Box -->
+            <rect x="352" y="28" width="268" height="54" rx="8" fill="var(--surface)" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="486" y="47" font-size="11.5" font-weight="800" fill="#7c3aed" text-anchor="middle">หาตรีโกณจากสามเหลี่ยม 3–4–5</text>
+            <text x="486" y="64" font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="middle">sinθ = ข้าม/ฉาก = 3/5  |  cosθ = ชิด/ฉาก = 4/5</text>
+
+            <rect x="352" y="156" width="268" height="44" rx="8" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="486" y="174" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">⭐ ปักจุดหมุนที่บานพับ A</text>
+            <text x="486" y="190" font-size="10.5" fill="var(--muted)" text-anchor="middle">ตัด Rx, Ry และ T·cosθ ทิ้งหมด (M = 0)!</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'sinθ = 3/5, cosθ = 4/5', color: 'c-purple', from: 'ด้านข้ามมุม θ คือผนัง 3 m, ด้านชิดคือคาน 4 m, ด้านฉากคือลวด 5 m' },
+          { chip: 'T·sinθ = T·(3/5)', color: 'c-green', from: 'แตกแรง T ให้ตั้งฉากกับคานที่ปลาย B (ห่างจุด A = 4 m)' },
+          { chip: 'คาน 40 N ที่ 2 m', color: 'c-orange', from: 'คานสม่ำเสมอยาว 4 m → น้ำหนักลงกึ่งกลาง 4 ÷ 2 = 2 m จากบานพับ A' },
+          { chip: '280 N ที่ 4 m', color: 'c-blue', from: 'แขวนที่ปลาย B พอดี → ห่างจากบานพับ A = 4 m' }
+        ],
+        steps: [
+          {
+            title: 'หา sinθ และ cosθ จากสามเหลี่ยมผนัง–คาน–ลวด',
+            formulaTopic: 'trig',
+            why: 'ลวดทำมุม θ กับคานที่ปลาย B ไม่ต้องรู้ว่า θ กี่องศา แค่ใช้สัดส่วนด้าน ข้าม/ฉาก และ ชิด/ฉาก ก็แทนสูตรได้เลย',
+            math: [
+              'sinθ = สูงผนัง / ยาวลวด = <span class="src-chip c-green">3 / 5</span>',
+              'cosθ = ยาวคาน / ยาวลวด = <span class="src-chip c-purple">4 / 5</span>'
+            ]
+          },
+          {
+            title: 'แตกแรงตึงลวด T ที่ปลาย B และปักจุดหมุนที่บานพับ A',
+            formulaTopic: 'rotation',
+            why: 'การปักจุดหมุนที่บานพับ A จะตัดแรงไม่ทราบค่า Rx, Ry และแรง T·cosθ (ที่ชี้พุ่งเข้าหา A) ทิ้งหมดในครั้งเดียว เหลือแค่ T·sinθ ที่ตั้งฉากคาน',
+            math: [
+              'แรงหมุนทวนเข็ม (↺): <span class="src-chip c-green">T·sinθ</span> ที่ระยะ 4 m',
+              'แรงหมุนตามเข็ม (↻): น้ำหนักคาน <span class="src-chip c-orange">40 N</span> (ระยะ 2 m) และของแขวน <span class="src-chip c-blue">280 N</span> (ระยะ 4 m)'
+            ]
+          },
+          {
+            title: 'ตั้งสมการ ΣMทวน = ΣMตาม รอบบานพับ A เพื่อหา T',
+            formulaTopic: 'rotation',
+            why: 'แทนค่าทุกตัวพร้อมสัดส่วน sinθ = 3/5 ลงในสมการโมเมนต์',
+            math: [
+              '(<span class="src-chip c-green">T × 3/5</span>) × 4 = (<span class="src-chip c-orange">40 × 2</span>) + (<span class="src-chip c-blue">280 × 4</span>)',
+              '(12 / 5)T = 80 + 1,120 = 1,200',
+              '<span class="src-chip c-purple">T</span> = 1,200 × (5 / 12) = <span class="src-chip c-purple">500 N</span>'
+            ]
+          },
+          {
+            title: 'หาแรงบานพับแนวราบ Rx จาก ΣFx = 0',
+            formulaTopic: 'rotation',
+            why: 'แนวราบมีแค่แรง Rx ดันไปทางขวา สู้กับแรง T·cosθ ดึงไปทางซ้าย',
+            math: [
+              '<span class="src-chip c-red">Rx</span> = T·cosθ = 500 × (4 / 5) = <span class="src-chip c-red">400 N</span>'
+            ]
+          }
+        ],
+        answer: 'คำตอบ: แรงตึงในเส้นลวด T = 500 N และแรงบานพับแนวราบ Rx = 400 N'
+      },
+      {
+        id: 6,
+        topic: 'lever',
+        topicName: 'เรื่องที่ 3: คาน',
+        ref: 'ตรงชีทหน้า 144 ข้อ 6 เป๊ะ!',
+        title: 'ตัวอย่างที่ 6: 2 คนแบกกระดานสม่ำเสมอ + เด็กนั่งเยื้องกลาง',
+        problem: 'นาย A และนาย B ช่วยกันแบกกระดานสม่ำเสมอยาว <span class="src-chip c-green">10 m</span> มวล <span class="src-chip c-orange">20 kg</span> ที่ปลายทั้งสองข้าง มีเด็กหนัก <span class="src-chip c-blue">50 N</span> นั่งอยู่ห่างจากนาย A เป็นระยะ <span class="src-chip c-blue">3 m</span> จงหาแรงที่นาย A (<span class="src-chip c-red">F_A</span>) และนาย B (<span class="src-chip c-green">F_B</span>) ต้องรับน้ำหนักแต่ละคน',
+        svgCaption: 'ภาพชี้ที่มา: ห้ามลืมใส่น้ำหนักกระดาน 200 N ที่กึ่งกลาง 5 m! แล้วปักจุดหมุนที่นาย A เพื่อหา F_B ก่อน',
+        svg: `
+          <svg viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m6-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m6-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m6-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+              <marker id="m6-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+            </defs>
+            <!-- Distance Rulers from Pivot A(80) -->
+            <!-- 10 m -->
+            <line x1="80" y1="36" x2="560" y2="36" stroke="#16a34a" stroke-width="2"/>
+            <line x1="80" y1="30" x2="80" y2="152" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3,3"/>
+            <line x1="560" y1="30" x2="560" y2="152" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,3"/>
+            <rect x="242" y="22" width="156" height="24" rx="6" fill="var(--surface)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="320" y="38" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="middle">ระยะถึง F_B = 10 m</text>
+
+            <!-- 5 m (L/2) -->
+            <line x1="80" y1="74" x2="320" y2="74" stroke="#d97706" stroke-width="2"/>
+            <line x1="320" y1="68" x2="320" y2="152" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3,3"/>
+            <rect x="132" y="60" width="166" height="24" rx="6" fill="var(--surface)" stroke="#d97706" stroke-width="1.5"/>
+            <text x="215" y="76" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">กึ่งกลางคาน = 10÷2 = 5 m</text>
+
+            <!-- 3 m -->
+            <line x1="80" y1="112" x2="224" y2="112" stroke="#2563eb" stroke-width="2"/>
+            <line x1="224" y1="106" x2="224" y2="152" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,3"/>
+            <rect x="108" y="98" width="90" height="24" rx="6" fill="var(--surface)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="153" y="114" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">เด็ก = 3 m</text>
+
+            <!-- Board -->
+            <rect x="74" y="150" width="492" height="14" rx="4" fill="var(--surface)" stroke="var(--text)" stroke-width="2.5"/>
+
+            <!-- Pivot A + FA -->
+            <line x1="80" y1="234" x2="80" y2="170" stroke="#dc2626" stroke-width="4" marker-end="url(#m6-red)"/>
+            <circle cx="80" cy="157" r="9" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="80" cy="157" r="3.5" fill="#dc2626"/>
+            <rect x="18" y="242" width="142" height="44" rx="7" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="89" y="259" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">⭐ จุดหมุน A (F_A)</text>
+            <text x="89" y="276" font-size="10.2" fill="var(--muted)" text-anchor="middle">ตัด F_A ทิ้งก่อน (M=0)</text>
+
+            <!-- Child 50 N at 3 m (x=224) -->
+            <line x1="224" y1="164" x2="224" y2="230" stroke="#2563eb" stroke-width="3.8" marker-end="url(#m6-blue)"/>
+            <text x="224" y="248" font-size="11.5" font-weight="800" fill="#2563eb" text-anchor="middle">เด็ก 50 N</text>
+            <text x="224" y="263" font-size="10.5" fill="#2563eb" text-anchor="middle">(↻ ตามเข็ม)</text>
+
+            <!-- Board CG 200 N at 5 m (x=320) -->
+            <circle cx="320" cy="157" r="4.5" fill="#d97706"/>
+            <line x1="320" y1="164" x2="320" y2="244" stroke="#d97706" stroke-width="4" marker-end="url(#m6-orange)"/>
+            <rect x="266" y="252" width="150" height="40" rx="7" fill="var(--surface)" stroke="#d97706" stroke-width="1.6"/>
+            <text x="341" y="269" font-size="11.5" font-weight="800" fill="#d97706" text-anchor="middle">กระดาน 20×10 = 200 N</text>
+            <text x="341" y="284" font-size="10.2" fill="var(--muted)" text-anchor="middle">(↻ ตามเข็ม • ที่กึ่งกลาง!)</text>
+
+            <!-- Person B FB at 10 m (x=560) -->
+            <line x1="560" y1="234" x2="560" y2="170" stroke="#16a34a" stroke-width="4" marker-end="url(#m6-green)"/>
+            <rect x="466" y="242" width="156" height="44" rx="7" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="544" y="259" font-size="11.5" font-weight="800" fill="#16a34a" text-anchor="middle">นาย B ออกแรง F_B</text>
+            <text x="544" y="276" font-size="10.5" fill="#16a34a" text-anchor="middle">(↺ หมุนทวนเข็มรอบ A)</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'Wคาน = 200 N', color: 'c-orange', from: 'แปลงมวลกระดาน 20 kg × g(10) = 200 N' },
+          { chip: 'ตำแหน่งคาน = 5 m', color: 'c-orange', from: 'คำว่า "กระดานสม่ำเสมอ" แปลว่าน้ำหนักลงกึ่งกลางพอดี = 10 ÷ 2 = 5 m' },
+          { chip: 'เด็ก 50 N ที่ 3 m', color: 'c-blue', from: 'โจทย์ให้หน่วยเป็น N และวัดจากนาย A มาให้พร้อมใช้แล้ว' },
+          { chip: 'ระยะ F_B = 10 m', color: 'c-green', from: 'นาย B แบกที่ปลายอีกด้าน ห่างจากจุดหมุน A เต็มความยาว 10 m' }
+        ],
+        steps: [
+          {
+            title: 'เช็กชนิดคานและแปลงหน่วยให้ครบ (ห้ามลืมน้ำหนักกระดาน!)',
+            formulaTopic: 'lever',
+            why: 'ข้อสอบคานมักดักนักเรียนด้วยการให้มวลคานเป็น kg และให้เด็กเป็น N ต้องแปลงเป็น N ให้หมดและใส่น้ำหนักคานตรงกึ่งกลาง L/2',
+            math: [
+              'น้ำหนักกระดาน = 20 × 10 = <span class="src-chip c-orange">200 N</span> (ลงที่จุดกึ่งกลาง = 10 ÷ 2 = <span class="src-chip c-orange">5 m</span> จากนาย A)',
+              'น้ำหนักเด็ก = <span class="src-chip c-blue">50 N</span> (ลงที่ <span class="src-chip c-blue">3 m</span> จากนาย A)'
+            ]
+          },
+          {
+            title: 'ปักจุดหมุนที่นาย A เพื่อตัด F_A ทิ้ง เหลือตัวแปรเดียวคือ F_B',
+            formulaTopic: 'lever',
+            why: 'เมื่อมีแรงไม่รู้ค่า 2 ตัว (F_A และ F_B) ให้เลือกปักจุดหมุนทับตัวใดตัวหนึ่ง จะแก้หาอีกตัวได้ทันที',
+            math: [
+              'รอบจุด A:  <span class="src-chip c-green">F_B</span> ดันขึ้น → หมุน <strong>ทวนเข็ม (↺)</strong>',
+              'น้ำหนักเด็ก <span class="src-chip c-blue">50 N</span> และกระดาน <span class="src-chip c-orange">200 N</span> ดึงลง → หมุน <strong>ตามเข็ม (↻)</strong>'
+            ]
+          },
+          {
+            title: 'ตั้งสมการ ΣMทวน = ΣMตาม รอบนาย A หาแรง F_B',
+            formulaTopic: 'lever',
+            why: 'นำแรงคูณระยะตั้งฉากจากจุด A ทุกตัว',
+            math: [
+              '<span class="src-chip c-green">F_B × 10</span> = (<span class="src-chip c-blue">50 × 3</span>) + (<span class="src-chip c-orange">200 × 5</span>)',
+              '10 F_B = 150 + 1,000 = 1,150',
+              '<span class="src-chip c-green">F_B</span> = 1,150 / 10 = <span class="src-chip c-green">115 N</span>'
+            ]
+          },
+          {
+            title: 'หาแรงนาย A ด้วย ΣFy = 0 (แรงขึ้น = แรงลง)',
+            formulaTopic: 'lever',
+            why: 'ไม่ต้อง Take Moment รอบ B อีกรอบให้เสียเวลา ใช้แรงขึ้นรวม = แรงลงรวม ได้คำตอบใน 3 วินาที!',
+            math: [
+              '<span class="src-chip c-red">F_A</span> + <span class="src-chip c-green">F_B</span> = 50 + 200 = 250 N',
+              '<span class="src-chip c-red">F_A</span> = 250 − 115 = <span class="src-chip c-red">135 N</span>'
+            ],
+            note: 'เช็กเซนส์: เด็กนั่งใกล้นาย A (3 m) มากกว่านาย B (7 m) ดังนั้นนาย A ต้องแบกหนักกว่า (135 N > 115 N) ถูกต้อง!'
+          }
+        ],
+        answer: 'คำตอบ: นาย A ออกแรง F_A = 135 N และนาย B ออกแรง F_B = 115 N'
+      },
+      {
+        id: 7,
+        topic: 'couple',
+        topicName: 'เรื่องที่ 4: แรงคู่ควบ',
+        ref: 'ตรงชีทหน้า 147 ข้อ 2 + กรณีแรงเอียง',
+        title: 'ตัวอย่างที่ 7: แรงคู่ควบพวงมาลัย (ตั้งฉาก) + กรณีแรงเอียงทำมุม 30°',
+        problem: '(ก) พวงมาลัยรถยนต์มี <strong>เส้นผ่านศูนย์กลาง <span class="src-chip c-red">40 cm</span></strong> เกิดโมเมนต์แรงคู่ควบ <span class="src-chip c-green">200 N·m</span> จงหาแรงที่มือ <strong>แต่ละข้าง</strong> (<span class="src-chip c-blue">F</span>) และ (ข) แท่งยาว <span class="src-chip c-purple">0.5 m</span> ถูกดึงที่ปลายทั้งสองด้วยแรงคู่ควบ <span class="src-chip c-blue">40 N</span> ทำมุม <span class="src-chip c-orange">30°</span> กับแนวแท่ง จะเกิดโมเมนต์เท่าไร?',
+        svgCaption: 'ภาพชี้ที่มา: จำ 2 กฎเหล็ก — ใช้แรง F แค่ข้างเดียว (ห้ามคูณ 2) และระยะ D ต้องตั้งฉากระหว่างแนวแรงทั้งสอง!',
+        svg: `
+          <svg viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="m7-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker>
+              <marker id="m7-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+              <marker id="m7-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+            </defs>
+            <!-- Divider -->
+            <line x1="322" y1="18" x2="322" y2="288" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+            <!-- LEFT: (ก) Steering Wheel -->
+            <text x="160" y="24" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">(ก) พวงมาลัย: แรงตั้งฉาก (Mc = F × D)</text>
+            <circle cx="160" cy="146" r="68" fill="none" stroke="var(--text)" stroke-width="6"/>
+            <circle cx="160" cy="146" r="14" fill="var(--surface)" stroke="var(--muted)" stroke-width="2.5"/>
+            <line x1="96" y1="146" x2="146" y2="146" stroke="var(--muted)" stroke-width="3"/>
+            <line x1="174" y1="146" x2="224" y2="146" stroke="var(--muted)" stroke-width="3"/>
+
+            <!-- Couple forces F on left & right -->
+            <line x1="92" y1="194" x2="92" y2="96" stroke="#2563eb" stroke-width="4" marker-end="url(#m7-blue)"/>
+            <text x="58" y="138" font-size="12.5" font-weight="800" fill="#2563eb">F = ?</text>
+            <text x="58" y="153" font-size="10" fill="var(--muted)">(มือซ้าย)</text>
+
+            <line x1="228" y1="98" x2="228" y2="196" stroke="#2563eb" stroke-width="4" marker-end="url(#m7-blue)"/>
+            <text x="240" y="142" font-size="12.5" font-weight="800" fill="#2563eb">F = ?</text>
+            <text x="240" y="157" font-size="10" fill="var(--muted)">(มือขวา)</text>
+
+            <!-- Diameter D -->
+            <line x1="94" y1="146" x2="222" y2="146" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#m7-red)"/>
+            <rect x="44" y="226" width="234" height="32" rx="7" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="161" y="246" font-size="11.2" font-weight="800" fill="#dc2626" text-anchor="middle">D = 40 cm = 0.4 m (ใช้ทั้งเส้นผ่านศูนย์กลาง!)</text>
+
+            <rect x="44" y="264" width="234" height="28" rx="7" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="161" y="282" font-size="11.2" font-weight="800" fill="#16a34a" text-anchor="middle">Mc = 200 N·m ⇒ ใช้ F ข้างเดียว (ห้ามคูณ 2!)</text>
+
+            <!-- RIGHT: (ข) Angled Couple Force -->
+            <text x="480" y="24" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">(ข) แรงเอียงมุม 30° (Mc = F·L·sinθ)</text>
+
+            <!-- Rod L = 0.5 m -->
+            <line x1="392" y1="150" x2="562" y2="150" stroke="var(--text)" stroke-width="6.5" stroke-linecap="round"/>
+            <text x="477" y="170" font-size="11.5" font-weight="800" fill="#7c3aed" text-anchor="middle">ยาวแท่ง L = 0.5 m</text>
+
+            <!-- Parallel force lines at 30 deg -->
+            <line x1="348" y1="175" x2="520" y2="76" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.6"/>
+            <line x1="435" y1="223" x2="606" y2="124" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.6"/>
+
+            <!-- Angled force vectors -->
+            <line x1="392" y1="150" x2="466" y2="107" stroke="#2563eb" stroke-width="4" marker-end="url(#m7-blue)"/>
+            <text x="448" y="96" font-size="11.5" font-weight="800" fill="#2563eb">F = 40 N</text>
+
+            <line x1="562" y1="150" x2="488" y2="193" stroke="#2563eb" stroke-width="4" marker-end="url(#m7-blue)"/>
+            <text x="498" y="208" font-size="11.5" font-weight="800" fill="#2563eb">F = 40 N</text>
+
+            <!-- 30 deg angle labels -->
+            <text x="434" y="143" font-size="11.5" font-weight="800" fill="#d97706">30°</text>
+            <text x="526" y="164" font-size="11.5" font-weight="800" fill="#d97706">30°</text>
+
+            <!-- Perpendicular distance D = L sin 30 -->
+            <line x1="490" y1="93" x2="532" y2="166" stroke="#dc2626" stroke-width="2.6"/>
+            <rect x="350" y="226" width="268" height="32" rx="7" fill="var(--surface)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="484" y="246" font-size="11.2" font-weight="800" fill="#dc2626" text-anchor="middle">ระยะตั้งฉาก D = L·sin30° = 0.5 × 0.5 = 0.25 m</text>
+
+            <rect x="350" y="264" width="268" height="28" rx="7" fill="var(--surface)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="484" y="282" font-size="11.2" font-weight="800" fill="#16a34a" text-anchor="middle">Mc = 40 × 0.25 = 10 N·m</text>
+          </svg>
+        `,
+        sources: [
+          { chip: 'D = 0.4 m (ข้อ ก)', color: 'c-red', from: 'แปลงเส้นผ่านศูนย์กลาง 40 cm ÷ 100 = 0.4 m (ห้ามหาร 2 เป็นรัศมี!)' },
+          { chip: 'F ข้างเดียว', color: 'c-blue', from: 'สูตร Mc = F×D แทนขนาดแรงแค่ข้างเดียว เพราะ D คิดระยะรวมสองฝั่งแล้ว' },
+          { chip: 'D = L·sin30° (ข้อ ข)', color: 'c-orange', from: 'แรงไม่ได้ตั้งฉากแท่ง จึงต้องหาช่องว่างตั้งฉากระหว่างแนวแรง = 0.5 × (1/2) = 0.25 m' }
+        ],
+        steps: [
+          {
+            title: 'ข้อ (ก) แปลงหน่วยเส้นผ่านศูนย์กลาง cm → m',
+            formulaTopic: 'trig',
+            why: 'โมเมนต์มีหน่วยเป็น N·m (นิวตัน-เมตร) จึงต้องเปลี่ยน 40 cm เป็นเมตรก่อนเสมอ และสำหรับพวงมาลัย ระยะห่างระหว่างมือซ้ายกับมือขวาคือเส้นผ่านศูนย์กลางทั้งเส้น',
+            math: [
+              '<span class="src-chip c-red">D</span> = 40 cm / 100 = <span class="src-chip c-red">0.4 m</span>'
+            ],
+            note: 'จุดหลอกยอดฮิต: อย่าเผลอเอา 0.4 ÷ 2 เป็นรัศมี 0.2 m เด็ดขาด!'
+          },
+          {
+            title: 'ข้อ (ก) แทนสูตร Mc = F × D และย้ายข้างหาแรงแต่ละข้าง',
+            formulaTopic: 'couple',
+            why: 'ในสูตรแรงคู่ควบ F คือแรงของมือข้างเดียว (ห้ามใส่ 2F!)',
+            math: [
+              'Mc = F × D',
+              '<span class="src-chip c-green">200</span> = <span class="src-chip c-blue">F</span> × <span class="src-chip c-red">0.4</span>',
+              '<span class="src-chip c-blue">F</span> = 200 / 0.4 = 2,000 / 4 = <span class="src-chip c-blue">500 N</span>'
+            ]
+          },
+          {
+            title: 'ข้อ (ข) กรณีแรงเอียงทำมุม 30°: ใช้สูตร Mc = F × L × sinθ',
+            formulaTopic: 'couple',
+            why: 'เมื่อแรงเอียงทำมุม θ กับแท่งยาว L ระยะตั้งฉากระหว่างแนวแรงทั้งสองจะหดเหลือ D = L·sinθ',
+            math: [
+              'ระยะตั้งฉาก <span class="src-chip c-red">D</span> = L·sin 30° = 0.5 × (1/2) = <span class="src-chip c-red">0.25 m</span>',
+              'Mc = <span class="src-chip c-blue">40</span> × <span class="src-chip c-red">0.25</span> = <span class="src-chip c-green">10 N·m</span>'
+            ]
+          }
+        ],
+        answer: 'คำตอบ: (ก) มือแต่ละข้างออกแรง F = 500 N  |  (ข) โมเมนต์แรงคู่ควบ Mc = 10 N·m'
+      }
+    ];
+
+    let activeExFilter = 'all';
+    const exStepMode = {}; // { exId: number } -> if undefined = show all steps; if number >= 1 = step-by-step mode
+
+    function renderExamples() {
+      const container = document.getElementById('examples-container');
+      const list = activeExFilter === 'all'
+        ? workedExamples
+        : workedExamples.filter(e => e.topic === activeExFilter);
+
+      container.innerHTML = list.map(ex => {
+        const isStepping = exStepMode[ex.id] !== undefined;
+        const shownCount = isStepping ? exStepMode[ex.id] : ex.steps.length;
+        const visibleSteps = ex.steps.slice(0, shownCount);
+
+        return `
+          <article class="we-card">
+            <div class="we-top">
+              <div>
+                <div class="badge-row" style="margin-bottom:4px">
+                  <span class="badge primary">${ex.topicName}</span>
+                  <span class="badge">${ex.ref}</span>
+                </div>
+                <h3 class="we-title">${ex.title}</h3>
+              </div>
+              <div class="hero-actions">
+                <button type="button" class="btn formula-btn ex-open-formula" data-ftopic="${ex.topic}">📖 เปิดสูตรเรื่องนี้</button>
+                <button type="button" class="btn ex-toggle-stepmode" data-exid="${ex.id}">
+                  ${isStepping ? '👁️ แสดงครบทุกขั้น' : '🪜 ฝึกดูทีละขั้น'}
+                </button>
+              </div>
+            </div>
+
+            <div class="we-problem"><strong>โจทย์ตัวอย่าง:</strong> ${ex.problem}</div>
+
+            <div class="we-diagram-box">
+              <div class="we-diagram-caption">
+                <span>🖼️ ${ex.svgCaption}</span>
+                <span style="font-size:0.75rem;color:var(--primary)">สีในภาพตรงกับสีของตัวเลขในวิธีทำ</span>
+              </div>
+              ${ex.svg}
+            </div>
+
+            <div class="we-sources">
+              <div class="we-sources-title">🔍 เอาอะไรมาจากไหน? (สรุปที่มาของทุกตัวเลขก่อนแทนสูตร)</div>
+              <div class="we-source-grid">
+                ${ex.sources.map(s => `
+                  <div class="we-source-item">
+                    <span class="src-chip ${s.color}">${s.chip}</span>
+                    <span>← ${s.from}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="we-steps">
+              ${visibleSteps.map((st, idx) => `
+                <div class="we-step">
+                  <div class="we-step-head">
+                    <div class="we-step-left">
+                      <span class="we-step-num">${idx + 1}</span>
+                      <span>ขั้นที่ ${idx + 1}: ${st.title}</span>
+                    </div>
+                    <button type="button" class="btn ex-open-formula" data-ftopic="${st.formulaTopic}" style="font-size:0.74rem;padding:4px 9px">📖 ดูสูตรขั้นนี้</button>
+                  </div>
+                  <div class="we-why"><strong>คิดยังไง:</strong> ${st.why}</div>
+                  <div class="we-math mono">
+                    ${st.math.map(line => `<span class="math-line">${line}</span>`).join('')}
+                  </div>
+                  ${st.note ? `<div class="we-note">⚠️ ${st.note}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            ${isStepping && shownCount < ex.steps.length ? `
+              <div class="we-step-controls">
+                <button type="button" class="btn primary ex-next-step" data-exid="${ex.id}">▶ ดูขั้นที่ ${shownCount + 1} / ${ex.steps.length}</button>
+                <button type="button" class="btn ex-toggle-stepmode" data-exid="${ex.id}">เปิดดูครบทุกขั้นเลย</button>
+              </div>
+            ` : `
+              <div class="we-answer">
+                <strong>✅ ${ex.answer}</strong>
+                <button type="button" class="btn primary ex-go-quiz" data-topic="${ex.topic}">ลองทำข้อสอบแนวนี้ในแท็บ 5 →</button>
+              </div>
+            `}
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.ex-open-formula').forEach(btn => {
+        btn.addEventListener('click', () => openFormulaDrawer(btn.dataset.ftopic || 'all'));
+      });
+      container.querySelectorAll('.ex-toggle-stepmode').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.exid);
+          if (exStepMode[id] === undefined) exStepMode[id] = 1;
+          else delete exStepMode[id];
+          renderExamples();
+        });
+      });
+      container.querySelectorAll('.ex-next-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.exid);
+          const exObj = workedExamples.find(x => x.id === id);
+          exStepMode[id] = Math.min(exObj.steps.length, (exStepMode[id] || 1) + 1);
+          renderExamples();
+        });
+      });
+      container.querySelectorAll('.ex-go-quiz').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.topic;
+          document.querySelectorAll('.filter-btn[data-filter]').forEach(b => {
+            b.classList.toggle('active', b.dataset.filter === activeFilter);
+          });
+          renderQuiz();
+          switchToTab('quiz');
+        });
+      });
+    }
+
+    document.getElementById('ex-filter-row').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeExFilter = btn.dataset.exfilter;
+      document.querySelectorAll('#ex-filter-row .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.exfilter === activeExFilter);
+      });
+      renderExamples();
+    });
+    document.getElementById('open-formula-from-ex').addEventListener('click', () => {
+      openFormulaDrawer(activeExFilter === 'all' ? 'all' : activeExFilter);
+    });
+    document.getElementById('open-formula-from-quiz').addEventListener('click', () => {
+      openFormulaDrawer(activeFilter === 'all' ? 'all' : activeFilter);
+    });
+    document.getElementById('jump-to-examples').addEventListener('click', () => switchToTab('examples'));
+
+    renderExamples();
     updateQuizStats();
     renderQuiz();
   </script>
