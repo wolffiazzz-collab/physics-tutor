@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติวเข้มฟิสิกส์ รายจุดครั้งที่ 1 • บทที่ 5 สมดุลกล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --c1: #2563eb;
+      --c2: #7c3aed;
+      --c3: #0891b2;
+      --c4: #ea580c;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --c1: #60a5fa;
+      --c2: #a78bfa;
+      --c3: #22d3ee;
+      --c4: #fb923c;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.primary {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .score-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: right;
+    }
+    .score-pill small { display: block; font-size: 11px; color: var(--muted); }
+    .score-pill strong { font-size: 1rem; font-weight: 800; }
+
+    .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn.primary:hover { background: var(--primary-hover); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .card h3 {
+      margin: 14px 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 16px; }
+      .card { padding: 15px; }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .stat-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+    .stat-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    td.left, th.left { text-align: left; }
+
+    /* Formula Boxes & Callouts */
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .formula-eq {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+    .callout {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+    .callout.warn {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+    }
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+    .callout.tip {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .callout.ok {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    /* Accordion for Study Guide */
+    details.topic-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.topic-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: var(--surface);
+      user-select: none;
+    }
+    details.topic-acc summary::-webkit-details-marker { display: none; }
+    details.topic-acc[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .acc-body { padding: 16px 20px; font-size: 0.92rem; }
+    .acc-chevron { transition: transform 0.2s ease; color: var(--muted); }
+    details.topic-acc[open] .acc-chevron { transform: rotate(180deg); }
+
+    .ex-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .ex-box strong.title { color: var(--primary); }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .check-item input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-item.done { opacity: 0.65; text-decoration: line-through; }
+
+    /* Flashcards */
+    .fc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .fc-card.mastered { border-color: var(--success); }
+    .fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .fc-q { font-weight: 700; font-size: 0.95rem; line-height: 1.5; }
+    .fc-a {
+      display: none;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .fc-a.show { display: block; }
+    .fc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Simulators */
+    .sim-svg-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .sim-svg-wrap svg { width: 100%; min-width: 310px; height: auto; display: block; }
+    .slider-group { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
+    .slider-label { display: flex; justify-content: space-between; gap: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .sim-math {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    /* Quiz */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin: 12px 0;
+    }
+    .filter-btn {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      line-height: 1.6;
+    }
+    .q-diagram {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .choices { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover { border-color: var(--primary); }
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      font-weight: 700;
+    }
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .choice-btn.dimmed { opacity: 0.62; }
+    .choice-status {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      font-size: 0.88rem;
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+    .sb-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge primary">สอบ 28/12/69 (คาบชุมนุม)</span>
+            <span class="badge">บทที่ 5 สมดุลกล • หน้า 131–154</span>
+            <span class="badge">รวม 24 ข้อ</span>
+          </div>
+          <h1>ติวเข้มฟิสิกส์ รายจุดครั้งที่ 1</h1>
+          <p>สรุปเนื้อหาครบตามชีท อ.ดร.ฉันชัย • Flashcards ทฤษฎี • ภาพจำลองปรับค่าได้ • ข้อสอบจำลองตรงแนว 24 ข้อ</p>
+        </div>
+        <div class="hero-actions">
+          <div class="score-pill">
+            <small>คะแนนข้อสอบจำลอง</small>
+            <strong id="global-score" class="mono">0 / 24</strong>
+          </div>
+          <button id="theme-toggle" class="btn" type="button" title="สลับโหมดสว่าง/มืด">🌙 โหมดมืด</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="guide">1. สรุปเนื้อหา &amp; สูตรลัด</button>
+        <button class="tab-btn" data-tab="flashcards">2. Flashcards ทฤษฎี (10 ใบ)</button>
+        <button class="tab-btn" data-tab="simulators">3. จำลองภาพฟิสิกส์ (4 เรื่อง)</button>
+        <button class="tab-btn" data-tab="quiz">4. ตะลุยข้อสอบ 24 ข้อ</button>
+      </nav>
+    </header>
+
+    <!-- ================= TAB 1: STUDY GUIDE ================= -->
+    <section id="panel-guide" class="panel active">
+      <!-- Exam Blueprint Cards -->
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="badge">เรื่องที่ 1</span>
+            <span class="badge primary">6 ข้อ</span>
+          </div>
+          <h3>สามแรง</h3>
+          <ul class="stat-list">
+            <li>ทฤษฎี 1 ข้อ (สามเหลี่ยมปิด)</li>
+            <li>คำนวณ 5 ข้อ (แตกแรง/ลามิ/สามเหลี่ยม)</li>
+          </ul>
+          <div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--c1)"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="badge">เรื่องที่ 2 • ออกเยอะสุด!</span>
+            <span class="badge primary">11 ข้อ</span>
+          </div>
+          <h3>สมดุลต่อการหมุน</h3>
+          <ul class="stat-list">
+            <li>ทฤษฎี 2 + วิเคราะห์ 4 ข้อ</li>
+            <li>คำนวณ 5 ข้อ (ล้ม-ไถล/บันได/บานพับ)</li>
+          </ul>
+          <div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--c2)"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="badge">เรื่องที่ 3</span>
+            <span class="badge primary">4 ข้อ</span>
+          </div>
+          <h3>คาน</h3>
+          <ul class="stat-list">
+            <li>คำนวณล้วน 4 ข้อ</li>
+            <li>คานเบา / สม่ำเสมอ / แบกคาน / ไม่สม่ำเสมอ</li>
+          </ul>
+          <div class="bar-track"><div class="bar-fill" style="width:17%;background:var(--c3)"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="badge">เรื่องที่ 4</span>
+            <span class="badge primary">3 ข้อ</span>
+          </div>
+          <h3>แรงคู่ควบ</h3>
+          <ul class="stat-list">
+            <li>ทฤษฎี 1 ข้อ (คงที่รอบทุกจุด)</li>
+            <li>คำนวณ 2 ข้อ (M = F × D, พวงมาลัย)</li>
+          </ul>
+          <div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--c4)"></div></div>
+        </div>
+      </div>
+
+      <!-- Trig Cheat Table -->
+      <div class="card">
+        <h2>ตารางตรีโกณมิติที่ต้องจำก่อนเข้าห้องสอบ (ใช้ทุกเรื่อง!)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>มุม θ</th>
+                <th>30°</th>
+                <th>37°</th>
+                <th>45°</th>
+                <th>53°</th>
+                <th>60°</th>
+              </tr>
+            </thead>
+            <tbody class="mono">
+              <tr><th>sin θ</th><td>1/2 = 0.5</td><td>3/5 = 0.6</td><td>√2/2 ≈ 0.707</td><td>4/5 = 0.8</td><td>√3/2 ≈ 0.866</td></tr>
+              <tr><th>cos θ</th><td>√3/2 ≈ 0.866</td><td>4/5 = 0.8</td><td>√2/2 ≈ 0.707</td><td>3/5 = 0.6</td><td>1/2 = 0.5</td></tr>
+              <tr><th>tan θ</th><td>1/√3 ≈ 0.577</td><td>3/4 = 0.75</td><td>1</td><td>4/3 ≈ 1.333</td><td>√3 ≈ 1.732</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <strong>สูตรลัดมุมป้านสำหรับทฤษฎีของลามิ:</strong> จำแค่ <span class="mono">sin(180° − θ) = sin θ</span> และ <span class="mono">sin(90° + θ) = cos θ</span><br/>
+          <span class="mono">sin 120° = √3/2</span> • <span class="mono">sin 127° = sin 53° = 4/5</span> • <span class="mono">sin 143° = sin 37° = 3/5</span> • <span class="mono">sin 150° = 1/2</span>
+        </div>
+      </div>
+
+      <!-- Topic 1 Accordion -->
+      <details class="topic-acc" open>
+        <summary>
+          <span>เรื่องที่ 1: สมดุลของแรงสามแรง (6 ข้อ = ทฤษฎี 1 + คำนวณ 5 • ชีทหน้า 131–140, 153)</span>
+          <span class="acc-chevron">▼</span>
+        </summary>
+        <div class="acc-body">
+          <h3>ทฤษฎีที่ออกแน่ (1 ข้อ)</h3>
+          <ul>
+            <li><strong>สมดุลต่อการเลื่อนตำแหน่ง (ΣF = 0):</strong> วัตถุไม่มีความเร่ง (a = 0) คือ หยุดนิ่ง หรือเคลื่อนที่แนวตรงด้วยความเร็วคงตัว <em>(ระวัง! รถกำลังเลี้ยวโค้งแม้คงอัตราเร็วก็ <strong>ไม่สมดุล</strong> เพราะทิศเปลี่ยน)</em></li>
+            <li><strong>แรงลัพธ์ของแรงคู่ใดๆ</strong> มีขนาดเท่ากับแรงที่สาม แต่ทิศตรงกันข้าม</li>
+            <li><strong>สามเหลี่ยมปิด:</strong> นำเวกเตอร์ 3 แรงมาต่อกันแบบ <strong>หางต่อหัว</strong> จะได้สามเหลี่ยมปิดพอดี (ลูกศรวนทิศเดียวกันครบรอบ ห้ามหัวชนหัว!)</li>
+          </ul>
+          <div class="callout warn">
+            <strong>เก็งตรงชีทหน้า 137 ข้อ 13 &amp; หน้า 153 ข้อ 1:</strong> น้ำหนัก W แขวนด้วยเชือก T₁ (30° กับแนวดิ่ง) และ T₂ (60° กับแนวดิ่ง) → เชือกตั้งฉากกัน (30°+60°=90°) ทำให้ <strong>W ยาวที่สุด</strong> และ <strong>T₁ ยาวกว่า T₂</strong> (เชือกที่ชันกว่า/ชิดแนวดิ่งกว่าจะรับแรงมากกว่าเสมอ!)
+          </div>
+
+          <h3>3 วิธีคำนวณ (ออก 5 ข้อ — เลือกใช้ให้ไวที่สุด)</h3>
+          <div class="formula-box">
+            <div><strong>วิธีที่ 1: แตกแรงเข้าแกน X และ Y</strong> (เหมาะกับเชือกสมมาตร / โจทย์ที่มีแรงเสียดทาน)</div>
+            <div class="formula-eq">ΣFx = 0 (แรงซ้าย = แรงขวา)   |   ΣFy = 0 (แรงขึ้น = แรงลง)</div>
+          </div>
+          <div class="formula-box">
+            <div><strong>วิธีที่ 2: ทฤษฎีของลามิ (Lami's Law)</strong> (เหมาะเมื่อรู้มุมรอบจุดร่วม 3 แรง)</div>
+            <div class="formula-eq">F₁ / sin(α) = F₂ / sin(β) = F₃ / sin(γ)   (ใช้มุมตรงข้ามแรงนั้น!)</div>
+            <div style="font-size:0.84rem;color:var(--muted)">สูตรลัดพิเศษ: ถ้าทั้ง 3 มุม = 120° เท่ากัน → F₁ = F₂ = F₃ ทันที!</div>
+          </div>
+          <div class="formula-box">
+            <div><strong>วิธีที่ 3: ทฤษฎีสามเหลี่ยมแทนแรง</strong> (เหมาะเมื่อรู้ความยาวด้าน ไม่ให้มุม เช่น คานค้ำกำแพง, ลูกกลมพิงกำแพง)</div>
+            <div class="formula-eq">F₁ / ด้าน₁ = F₂ / ด้าน₂ = F₃ / ด้าน₃   (เลือกใช้ด้านที่ขนานหรือตั้งฉากกับแนวแรงทั้ง 3)</div>
+          </div>
+
+          <div class="ex-box">
+            <strong class="title">ตัวอย่างตัวเต็งจากชีทเรียน:</strong><br/>
+            • <strong>ลามิ (หน้า 133 ข้อ 4):</strong> F₁ = 8 N ตรงข้าม 127°, F₂ ตรงข้าม 143°, F₃ ตรงข้าม 90° → <span class="mono">8/(4/5) = 10</span> ⇒ <strong>F₃ = 10 N, F₂ = 6 N</strong><br/>
+            • <strong>สามเหลี่ยมแทนแรง (หน้า 134 ข้อ 7):</strong> คานเบา 3 m ผูกเชือกสูง 4 m (เชือกยาว 5 m) แขวน 40 N → <span class="mono">T/5 = NA/3 = 40/4 = 10</span> ⇒ <strong>T = 50 N, NA = 30 N</strong><br/>
+            • <strong>ผสมแรงเสียดทาน (หน้า 136 ข้อ 10):</strong> มวล 10 kg (μ = 0.4) โยงเชือกทำมุม 30° กับผนัง → <span class="mono">fs = 40 N = T·sin30° ⇒ T = 80 N ⇒ mg = 80·cos30° = 40√3 ⇒ m = 4√3 kg</span><br/>
+            • <strong>รอกมุม 53° กับ 37° (หน้า 139 ข้อ 4):</strong> <span class="mono">Mg/sin90° = mg/cos53° = mg/(3/5) ⇒ M/m = 5/3</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- Topic 2 Accordion -->
+      <details class="topic-acc" open>
+        <summary>
+          <span>เรื่องที่ 2: สมดุลต่อการหมุน (11 ข้อ = ทฤษฎี 2 + วิเคราะห์ 4 + คำนวณ 5 • หน้า 141–154)</span>
+          <span class="acc-chevron">▼</span>
+        </summary>
+        <div class="acc-body">
+          <h3>ทฤษฎีที่ออกแน่ (2 ข้อ)</h3>
+          <ul>
+            <li><strong>C.M. (จุดศูนย์กลางมวล) vs C.G. (จุดศูนย์ถ่วง):</strong> ถ้าผลักวัตถุแล้ว <strong>ไม่หมุน</strong> แสดงว่าแนวแรงผ่าน C.M. • บนผิวโลกที่ค่า g สม่ำเสมอ C.M. และ C.G. อยู่จุดเดียวกัน • <strong>อาจอยู่นอกเนื้อวัตถุได้ เช่น วงแหวน</strong></li>
+            <li><strong>ของเล่นนกอินทรีทรงตัวบนปลายนิ้ว (หน้า 142 ข้อ 1):</strong> กดเอียงแล้วกลับมาตั้งได้เอง แสดงว่า C.M. อยู่ <strong>ใต้จุดที่จะงอยปากสัมผัสปลายนิ้ว</strong> (สมดุลเสถียร)</li>
+            <li><strong>สมดุลต่อการหมุน:</strong> วัตถุไม่หมุน หรือหมุนด้วยความเร็วเชิงมุมคงตัว (<span class="mono">ΣMทวน = ΣMตาม</span>) โดย <span class="mono">M = F × ℓ</span> (ℓ คือระยะจากจุดหมุนมาตั้งฉากแนวแรง ถ้าแนวแรงผ่านจุดหมุน M = 0)</li>
+          </ul>
+
+          <h3>ส่วนวิเคราะห์ (4 ข้อ — ตรงชีทที่ครูทำเฉลยสีแดงไว้!)</h3>
+          <div class="callout ok">
+            <strong>1) กรอบรูป (หน้า 145 ข้อ 8):</strong> กว้าง 1.8 m สูง 0.8 m รอบมุมล่างซ้าย A → F₁ ผ่าน A (ตัดทิ้ง), ความสูง 0.8 m เป็นตัวหลอก!<br/>
+            สมการที่ถูก: <span class="mono">mg × 0.9 = F₂ × 1.8</span><br/><br/>
+            <strong>2) คานยาว 1 m มวล m₂ + คนมวล m₁ ที่ 0.2 m แขวนเชือก T₁(θ₁), T₂(θ₂) (หน้า 145 ข้อ 9–11):</strong><br/>
+            • ΣFx = 0: <span class="mono">T₁·cosθ₁ = T₂·cosθ₂</span><br/>
+            • ΣFy = 0: <span class="mono">T₁·sinθ₁ + T₂·sinθ₂ = m₁g + m₂g</span><br/>
+            • ΣMA = 0: <span class="mono">(m₁g × 0.2) + (m₂g × 0.5) = T₂·sinθ₂ × 1</span> (T₁ และ T₂·cosθ₂ ผ่าน A จึงไม่เกิดโมเมนต์)<br/><br/>
+            <strong>3) กล่องกำลังจะล้ม (หน้า 148 ข้อ 1 &amp; หน้า 149 ข้อ 4):</strong><br/>
+            • ขณะกำลังจะล้ม แรงปฏิกิริยาตั้งฉาก <strong>N จะเลื่อนไปอยู่ที่ขอบล่างฝั่งที่กำลังจะล้ม (จุด A)</strong><br/>
+            • กล่องกว้าง 5 m ผลักสูง 3.5 m รอบจุด A: <span class="mono">mg × 2.5 = Fpush × 3.5</span>
+          </div>
+
+          <h3>แนวคำนวณ 5 ข้อหลัก (สมดุลสัมบูรณ์)</h3>
+          <div class="formula-box">
+            <div><strong>1) กล่องล้ม vs ไถล / ตู้เย็น (หน้า 149 ข้อ 5–6, หน้า 150 ข้อ 7, หน้า 154 ข้อ 9)</strong></div>
+            <div class="formula-eq">ล้มพอดี: Fแนวนอน × hจุดออกแรง = mg × (กว้างฐาน / 2)</div>
+            <div style="font-size:0.84rem;color:var(--muted)">• เทียบกับแรงไถล fs,max = μs·mg → แรงฝั่งไหนน้อยกว่า สิ่งนั้นเกิดก่อน!<br/>• หน้า 149 ข้อ 5: แรง P ที่มุมบนขวาทำมุม 37° → P·sin37° ผ่านจุดหมุนล่างขวา เหลือ P·cos37°×0.5 = 200×0.1 ⇒ <strong>P = 50 N</strong><br/>• หน้า 150 ข้อ 7: ตู้เย็น 40 kg ผลัก 160 N สูง 90 cm → 160×90 = 400×(x/2) ⇒ <strong>x = 72 cm</strong></div>
+          </div>
+          <div class="formula-box">
+            <div><strong>2) บันไดพิงกำแพงเกลี้ยง (หน้า 150 ข้อ 8, หน้า 151 ข้อ 9, หน้า 152 ข้อ 11)</strong></div>
+            <div class="formula-eq">NA = Wรวม  |  f = NB (กำลังจะไถล: NB = μs·NA)  |  รอบฐาน A: NB × สูง = Σ(W × ระยะแนวนอน)</div>
+            <div style="font-size:0.84rem;color:var(--muted)">• หน้า 151 ข้อ 9: บันได 5 m หนัก 100 N ห่างผนัง 3 m (สูง 4 m) ชาย 500 N, μ = 0.5 → NB = 0.5×600 = 300 N → 300×4 = 100(1.5) + 500(3x/5) ⇒ <strong>x = 3.5 m</strong></div>
+          </div>
+          <div class="formula-box">
+            <div><strong>3) คานยึดบานพับผูกเส้นลวด (หน้า 151 ข้อ 10, หน้า 154 ข้อ 10)</strong></div>
+            <div class="formula-eq">Take Moment รอบบานพับ A: T·sinθ × L = Σ(W × ระยะจาก A)   และ   Rx = T·cosθ</div>
+            <div style="font-size:0.84rem;color:var(--muted)">• หน้า 151 ข้อ 10: คาน 4 m (40 N) ลวด 5 m (สูง 3 m → sinθ = 3/5) แขวน 280 N ที่ปลาย B → T(3/5)(4) = 40(2) + 280(4) = 1200 ⇒ <strong>T = 500 N</strong></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Topic 3 Accordion -->
+      <details class="topic-acc" open>
+        <summary>
+          <span>เรื่องที่ 3: คาน (4 ข้อ = คำนวณล้วน 4 ข้อ • ชีทหน้า 142–144, 154)</span>
+          <span class="acc-chevron">▼</span>
+        </summary>
+        <div class="acc-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="left">รูปแบบโจทย์คาน (ออกครบ 4 แนว!)</th>
+                  <th class="left">หลักการตั้งสมการ</th>
+                  <th class="left">ตัวอย่างจากชีท</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="left"><strong>1. คานเบา หลายน้ำหนัก</strong></td>
+                  <td class="left">ไม่คิดน้ำหนักคาน ใช้ <span class="mono">ΣMทวน = ΣMตาม</span> รอบจุดหมุน</td>
+                  <td class="left">หน้า 142 ข้อ 2 ล่าง: <span class="mono">50(1) = (10m)(2) + 10(4) ⇒ m = 0.5 kg</span></td>
+                </tr>
+                <tr>
+                  <td class="left"><strong>2. คานสม่ำเสมอ จุดหมุนเยื้อง</strong></td>
+                  <td class="left"><strong>ห้ามลืมใส่น้ำหนักคานที่ L/2!</strong> เช็กว่าอยู่ซ้ายหรือขวาจุดหมุน</td>
+                  <td class="left">หน้า 143 ข้อ 3: ยาว 6 m หนัก 8 N จุดหมุนห่างปลาย 1 m → <span class="mono">8(2) = F(1) ⇒ F = 16 N</span></td>
+                </tr>
+                <tr>
+                  <td class="left"><strong>3. 2 คนแบกคาน / 2 เชือก</strong></td>
+                  <td class="left">Take Moment รอบคนหนึ่งเพื่อหาแรงอีกคน แล้วใช้ <span class="mono">FA + FB = Wรวม</span></td>
+                  <td class="left">หน้า 144 ข้อ 6: กระดาน 10 m (200 N) + เด็ก 50 N ห่าง A 3 m → <span class="mono">FB = 115 N, FA = 135 N</span></td>
+                </tr>
+                <tr>
+                  <td class="left"><strong>4. คานไม่สม่ำเสมอ หาจุดแขวน P</strong></td>
+                  <td class="left">กำหนดระยะจากปลายถึงจุด P เป็น x แล้ว Take Moment รอบ P</td>
+                  <td class="left">หน้า 144 ข้อ 7: หนัก 100 N ห่าง B 1.2 m แขวน 60 N ที่ B → <span class="mono">100(1.2−x) = 60x ⇒ x = 0.75 m</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- Topic 4 Accordion -->
+      <details class="topic-acc" open>
+        <summary>
+          <span>เรื่องที่ 4: แรงคู่ควบ (3 ข้อ = ทฤษฎี 1 + คำนวณ 2 • ชีทหน้า 146–147)</span>
+          <span class="acc-chevron">▼</span>
+        </summary>
+        <div class="acc-body">
+          <h3>ทฤษฎี (1 ข้อ)</h3>
+          <ul>
+            <li><strong>ลักษณะ 3 ข้อของแรงคู่ควบ:</strong> (1) ขนาดเท่ากัน (2) ทิศตรงกันข้าม (3) แนวแรงขนานกัน (แต่ไม่อยู่ในแนวเส้นตรงเดียวกัน)</li>
+            <li><strong>ผลที่เกิด:</strong> แรงลัพธ์เป็นศูนย์ (ΣF = 0 ไม่เลื่อนที่) แต่เกิดโมเมนต์ทำให้วัตถุ <strong>หมุนอย่างเดียว</strong></li>
+            <li><strong>ทฤษฎีสำคัญ:</strong> โมเมนต์ของแรงคู่ควบรอบ <strong>จุดหมุนใดๆ</strong> ในระนาบเดียวกันมีค่า <strong>คงที่เท่ากันเสมอ</strong> และไม่สามารถต้านให้หยุดด้วยแรงเดี่ยว 1 แรงได้ (ต้องใช้แรงคู่ควบอีกคู่มาต้านให้ ΣMทวน = ΣMตาม)</li>
+          </ul>
+          <div class="formula-box">
+            <div><strong>สูตรคำนวณแรงคู่ควบ (ออก 2 ข้อ)</strong></div>
+            <div class="formula-eq">Mc = F × D   (ถ้าแรงเอียงทำมุม θ กับแท่งยาว L ใช้ Mc = F · L · sinθ)</div>
+            <div style="font-size:0.84rem;color:var(--muted)">
+              • <strong>F</strong> = ขนาดแรงแค่ <strong>ข้างเดียว</strong> (ห้ามคูณ 2!)<br/>
+              • <strong>D</strong> = ระยะตั้งฉากระหว่างแนวแรง (สำหรับพวงมาลัยคือ <strong>เส้นผ่านศูนย์กลาง</strong> ไม่ใช่รัศมี!)<br/>
+              • ตัวอย่างหน้า 147 ข้อ 1: F = 50 N ห่าง 10 cm (0.1 m) → <span class="mono">Mc = 50 × 0.1 = 5 N·m</span><br/>
+              • ตัวอย่างหน้า 147 ข้อ 2: พวงมาลัย Mc = 200 N·m, เส้นผ่านศูนย์กลาง 0.4 m → <span class="mono">F = 200 / 0.4 = 500 N</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6 Traps Checklist -->
+      <div class="card">
+        <h2>เช็กลิสต์ 6 จุดหลอกที่ห้ามพลาด! (กดติ๊กเมื่อจำขึ้นใจแล้ว)</h2>
+        <div id="trap-checklist"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: FLASHCARDS ================= -->
+    <section id="panel-flashcards" class="panel">
+      <div class="card">
+        <div class="hero-top" style="align-items:center">
+          <div>
+            <h2>Flashcards ทบทวนทฤษฎี &amp; วิเคราะห์ (10 ใบ)</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--muted)">ครอบคลุมทฤษฎี 4 ข้อ + วิเคราะห์ 4 ข้อ + จุดหลอกคำนวณ กดเปิดเฉลยและติ๊ก "จำได้แล้ว"</p>
+          </div>
+          <div class="hero-actions">
+            <span id="fc-progress" class="badge primary">จำได้แล้ว 0 / 10 ใบ</span>
+            <button id="toggle-all-fc" class="btn" type="button">เปิด/ปิด เฉลยทั้งหมด</button>
+          </div>
+        </div>
+      </div>
+      <div id="fc-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ================= TAB 3: SIMULATORS ================= -->
+    <section id="panel-simulators" class="panel">
+      <div class="grid-2">
+        <!-- Sim 1 -->
+        <div class="card">
+          <div class="stat-head">
+            <h2 style="margin:0">1. จำลองคาน &amp; โมเมนต์</h2>
+            <span id="lever-status" class="badge">สมดุล</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 8px">ปรับมวลซ้าย-ขวา จุดหมุน และมวลคานสม่ำเสมอ ดูผลของ C.G. คานสดๆ</p>
+          <div class="sim-svg-wrap"><svg id="lever-svg" viewBox="0 0 460 200"></svg></div>
+          <div class="grid-2" style="gap:10px">
+            <label class="slider-group">
+              <div class="slider-label"><span>มวลซ้าย m₁ (0 m)</span><strong id="val-m1">60 kg</strong></div>
+              <input id="sim-m1" type="range" min="10" max="100" step="5" value="60" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>มวลขวา m₂ (10 m)</span><strong id="val-m2">39 kg</strong></div>
+              <input id="sim-m2" type="range" min="10" max="100" step="1" value="39" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>จุดหมุน (จากซ้าย)</span><strong id="val-pivot">4.0 m</strong></div>
+              <input id="sim-pivot" type="range" min="2" max="8" step="0.5" value="4" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>มวลคาน (ที่ 5.0 m)</span><strong id="val-mbeam">5 kg</strong></div>
+              <input id="sim-mbeam" type="range" min="0" max="30" step="5" value="5" />
+            </label>
+          </div>
+          <div id="lever-math" class="sim-math mono"></div>
+        </div>
+
+        <!-- Sim 2 -->
+        <div class="card">
+          <div class="stat-head">
+            <h2 style="margin:0">2. จำลองสามแรง &amp; ลามิ</h2>
+            <span class="badge primary">ΣF = 0</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 8px">ปรับมุมเชือกกับเพดาน ดูว่าทำไมเชือกที่ชันกว่าถึงตึงกว่าเสมอ</p>
+          <div class="sim-svg-wrap"><svg id="lami-svg" viewBox="0 0 460 200"></svg></div>
+          <div class="grid-3">
+            <label class="slider-group">
+              <div class="slider-label"><span>มุมซ้าย θ₁</span><strong id="val-th1">60°</strong></div>
+              <input id="sim-th1" type="range" min="15" max="75" step="5" value="60" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>มุมขวา θ₂</span><strong id="val-th2">30°</strong></div>
+              <input id="sim-th2" type="range" min="15" max="75" step="5" value="30" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>น้ำหนัก W</span><strong id="val-w3">800 N</strong></div>
+              <input id="sim-w3" type="range" min="100" max="1000" step="50" value="800" />
+            </label>
+          </div>
+          <div id="lami-math" class="sim-math mono"></div>
+        </div>
+
+        <!-- Sim 3 -->
+        <div class="card">
+          <div class="stat-head">
+            <h2 style="margin:0">3. จำลองกล่องล้ม vs ไถล</h2>
+            <span id="box-status" class="badge">สมดุล</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 8px">สังเกตแรง N ที่เลื่อนไปจุดหมุน A เมื่อแรงผลัก F หรือความสูง h เพิ่มขึ้น</p>
+          <div class="sim-svg-wrap"><svg id="box-svg" viewBox="0 0 460 200"></svg></div>
+          <div class="grid-3">
+            <label class="slider-group">
+              <div class="slider-label"><span>แรงผลัก F</span><strong id="val-fpush">160 N</strong></div>
+              <input id="sim-fpush" type="range" min="40" max="320" step="10" value="160" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>ความสูง h</span><strong id="val-hpush">0.90 m</strong></div>
+              <input id="sim-hpush" type="range" min="0.2" max="1.2" step="0.05" value="0.90" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>ส.ป.ส. μs</span><strong id="val-mu">0.50</strong></div>
+              <input id="sim-mu" type="range" min="0.1" max="0.9" step="0.05" value="0.50" />
+            </label>
+          </div>
+          <div id="box-math" class="sim-math mono"></div>
+        </div>
+
+        <!-- Sim 4 -->
+        <div class="card">
+          <div class="stat-head">
+            <h2 style="margin:0">4. จำลองแรงคู่ควบ (พวงมาลัย)</h2>
+            <span class="badge primary">Mc = F × D</span>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 8px">ปรับแรง F เส้นผ่านศูนย์กลาง L และมุมเอียง θ ดูระยะตั้งฉาก D = L·sinθ</p>
+          <div class="sim-svg-wrap"><svg id="couple-svg" viewBox="0 0 460 200"></svg></div>
+          <div class="grid-3">
+            <label class="slider-group">
+              <div class="slider-label"><span>แรงแต่ละข้าง F</span><strong id="val-fc">500 N</strong></div>
+              <input id="sim-fc" type="range" min="50" max="600" step="25" value="500" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>ระยะ L</span><strong id="val-lc">0.40 m</strong></div>
+              <input id="sim-lc" type="range" min="0.10" max="1.00" step="0.05" value="0.40" />
+            </label>
+            <label class="slider-group">
+              <div class="slider-label"><span>มุม θ</span><strong id="val-thc">90°</strong></div>
+              <input id="sim-thc" type="range" min="30" max="90" step="15" value="90" />
+            </label>
+          </div>
+          <div id="couple-math" class="sim-math mono"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: 24-QUESTION MOCK EXAM ================= -->
+    <section id="panel-quiz" class="panel">
+      <div class="card">
+        <div class="hero-top" style="align-items:center">
+          <div>
+            <h2>ข้อสอบจำลอง 24 ข้อ (สัดส่วนตรงแนวสอบเป๊ะ 100%)</h2>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted)">สามแรง 6 • สมดุลต่อการหมุน 11 • คาน 4 • แรงคู่ควบ 3 (บันทึกคำตอบอัตโนมัติในเครื่อง)</p>
+          </div>
+          <div class="hero-actions">
+            <div class="mode-switch">
+              <button class="mode-btn active" data-mode="practice" type="button">โหมดติว (ตรวจทันที)</button>
+              <button class="mode-btn" data-mode="exam" type="button">โหมดสอบจริง</button>
+            </div>
+            <button id="submit-exam" class="btn primary" type="button" style="display:none">ส่งข้อสอบตรวจคะแนน</button>
+            <button id="reset-quiz" class="btn" type="button">เริ่มทำใหม่</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">ทั้งหมด (24)</button>
+          <button class="filter-btn" data-filter="three_forces">สามแรง (6)</button>
+          <button class="filter-btn" data-filter="rotation">สมดุลต่อการหมุน (11)</button>
+          <button class="filter-btn" data-filter="lever">คาน (4)</button>
+          <button class="filter-btn" data-filter="couple">แรงคู่ควบ (3)</button>
+        </div>
+
+        <div id="topic-scoreboard" class="grid-4" style="margin-bottom:0"></div>
+      </div>
+
+      <div id="exam-banner" class="callout ok" style="display:none"></div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      สรุปและข้อสอบจำลองอ้างอิงเอกสารประกอบการสอน ฟิสิกส์พื้นฐาน ม.4 บทที่ 5 สมดุลกล (อ.ดร.ฉันชัย จันทะเสน) • ขอให้สอบวันที่ 28/12/69 ได้คะแนนเต็มครับ!
+    </footer>
+  </div>
+
+  <script>
+    // ==================== THEME TOGGLE ====================
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('phys_theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    }
+    applyTheme(localStorage.getItem('phys_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => {
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // ==================== TABS ====================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      guide: document.getElementById('panel-guide'),
+      flashcards: document.getElementById('panel-flashcards'),
+      simulators: document.getElementById('panel-simulators'),
+      quiz: document.getElementById('panel-quiz')
+    };
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ==================== 6 TRAPS CHECKLIST ====================
+    const traps = [
+      'เช็กหน่วยก่อนคำนวณทุกครั้ง: cm → m (หาร 100) และ kg → N (คูณ g = 10)',
+      'อ่านโจทย์คานให้ดีว่า "คานเบา" (ไม่คิดน้ำหนัก) หรือ "คานสม่ำเสมอ" (ต้องใส่น้ำหนักคานที่ L/2!)',
+      'โมเมนต์ M = F × ℓ ต้องใช้ระยะที่ตั้งฉากแนวแรงเท่านั้น ถ้าแรงเอียงให้แตก T·sinθ ก่อนคูณความยาวคาน',
+      'ระยะในสมการโมเมนต์ต้องวัดจาก "จุดหมุน" เสมอ อย่านำระยะจากปลายคานมาแทนตรงๆ',
+      'แรงคู่ควบ Mc = F × D ใช้แรงข้างเดียว (ห้ามคูณ 2) และใช้เส้นผ่านศูนย์กลาง (ห้ามหารครึ่งเป็นรัศมี)',
+      'ทฤษฎีลามิต้องใช้ "มุมตรงข้าม" ของแรงนั้นๆ และลูกศรทั้ง 3 แรงต้องพุ่งออก (หรือพุ่งเข้า) จุดเดียวกันทั้งหมด'
+    ];
+    let checkedTraps = JSON.parse(localStorage.getItem('phys_traps') || '[]');
+    const trapEl = document.getElementById('trap-checklist');
+    function renderTraps() {
+      trapEl.innerHTML = traps.map((t, i) => {
+        const isDone = checkedTraps.includes(i);
+        return `
+          <label class="check-item ${isDone ? 'done' : ''}">
+            <input type="checkbox" data-ti="${i}" ${isDone ? 'checked' : ''} />
+            <span><strong>ข้อ ${i + 1}:</strong> ${t}</span>
+          </label>
+        `;
+      }).join('');
+      trapEl.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.ti);
+          if (inp.checked && !checkedTraps.includes(i)) checkedTraps.push(i);
+          else checkedTraps = checkedTraps.filter(x => x !== i);
+          localStorage.setItem('phys_traps', JSON.stringify(checkedTraps));
+          renderTraps();
+        });
+      });
+    }
+    renderTraps();
+
+    // ==================== FLASHCARDS (10) ====================
+    const flashcards = [
+      { tag: 'สามแรง • ทฤษฎี', q: 'รถกำลังเลี้ยวโค้งด้วยอัตราเร็วคงตัว 40 km/h สมดุลต่อการเลื่อนตำแหน่งหรือไม่?', a: 'ไม่สมดุล! เพราะทิศทางเปลี่ยน ทำให้ความเร็วเปลี่ยนและมีความเร่งเข้าสู่ศูนย์กลาง (แรงลัพธ์ ≠ 0) สมดุลต้องหยุดนิ่งหรือเคลื่อนที่แนวตรงด้วยความเร็วคงตัว' },
+      { tag: 'สามแรง • ทฤษฎี', q: 'สามเหลี่ยมปิดของแรง 3 แรงที่สมดุลมีลักษณะลูกศรอย่างไร และถ้าแขวน W ด้วยเชือกมุม 30° กับ 60° กับแนวดิ่ง ด้านไหนยาวกว่า?', a: 'ลูกศรต้องต่อแบบ "หางต่อหัว" วนครบรอบทิศเดียวกัน (ห้ามหัวชนหัว) โดย W ยาวสุด (ตรงข้ามมุม 90°) และเชือกมุม 30° ยาวกว่ามุม 60° เพราะชิดแนวดิ่งกว่า' },
+      { tag: 'สามแรง • สูตรลัด', q: 'ถ้ามีแรง 3 แรงกระทำร่วมจุดแล้วสมดุล โดยทำมุมระหว่างกัน 120° เท่ากันหมด ขนาดของแรงทั้ง 3 เป็นอย่างไร?', a: 'เท่ากันทั้งสามแรงทันที (F₁ = F₂ = F₃) เพราะ sin120° เท่ากันหมดทุกตัวตามทฤษฎีลามิ!' },
+      { tag: 'สมดุลการหมุน • ทฤษฎี', q: 'จุด C.M. กับจุด C.G. ต่างกันอย่างไร และอยู่นอกเนื้อวัตถุได้ไหม?', a: 'C.M. คือจุดรวมมวล (ผลักผ่าน C.M. วัตถุจะไม่หมุน) ส่วน C.G. คือจุดรวมน้ำหนัก • บนผิวโลกที่ค่า g สม่ำเสมอจะอยู่ที่เดียวกัน (ถ้า g ต่างกันจะอยู่คนละที่) • อยู่นอกเนื้อวัตถุได้ เช่น วงแหวน' },
+      { tag: 'สมดุลการหมุน • ทฤษฎี', q: 'ของเล่นนกอินทรีทรงตัวบนปลายนิ้ว กดปีกแล้วสั่นกลับมาตั้งได้เอง C.M. อยู่ที่ไหน?', a: 'อยู่ "ใต้จุดที่จะงอยปากสัมผัสปลายนิ้ว" ทำให้เกิดสมดุลเสถียร เมื่อเอียงจะมีโมเมนต์ของน้ำหนักดึงกลับมาท่าเดิม' },
+      { tag: 'สมดุลการหมุน • วิเคราะห์', q: 'เมื่อผลักกล่องบนพื้นฝืดมากไปทางขวาจน "กำลังจะล้ม" แรงปฏิกิริยาตั้งฉาก N จะอยู่ที่ตำแหน่งใด?', a: 'เลื่อนจากกึ่งกลางฐานไปอยู่ที่ "ขอบล่างด้านขวา" (จุดหมุน A) ทำให้แนวแรง N ผ่านจุดหมุนและไม่เกิดโมเมนต์รอบจุด A!' },
+      { tag: 'สมดุลการหมุน • วิเคราะห์', q: 'คานสม่ำเสมอมีเชือก T₂ ดึงที่ปลายขวาทำมุม θ₂ กับแนวราบ เมื่อ Take Moment รอบปลายซ้าย A แรงย่อยใดของ T₂ ที่เกิดโมเมนต์?', a: 'เฉพาะ T₂·sinθ₂ เท่านั้น! เพราะแรงแนวราบ T₂·cosθ₂ มีแนวแรงผ่านจุดหมุน A (ระยะตั้งฉาก = 0 จึงไม่เกิดโมเมนต์)' },
+      { tag: 'สมดุลการหมุน • วิเคราะห์', q: 'โจทย์ "บันไดพิงกำแพงเกลี้ยง" มีแรงอะไรกระทำที่ปลายบน (กำแพง) และปลายล่าง (พื้นหยาบ) บ้าง?', a: 'ปลายบน (กำแพงเกลี้ยง): มีแค่แรงตั้งฉาก NB แนวนอนพุ่งออกจากกำแพง (ไม่มีแรงเสียดทาน!) • ปลายล่าง (พื้นหยาบ): มีแรงตั้งฉาก NA ชี้ขึ้น และแรงเสียดทาน f ชี้เข้าหากำแพง' },
+      { tag: 'คาน • จุดหลอก', q: 'กระดานหกสม่ำเสมอยาว 10 m มีจุดหมุนห่างจากปลายซ้าย 4 m น้ำหนักกระดานจะสร้างโมเมนต์ทางไหนและห่างจุดหมุนเท่าใด?', a: 'กึ่งกลางกระดานอยู่ที่ 5 m จากซ้าย จึงอยู่ฝั่งขวาของจุดหมุนเป็นระยะ 5 − 4 = 1 m สร้างโมเมนต์ "ตามเข็มนาฬิกา" (ถ้าลืมใส่น้ำหนักกระดานจะโดนช้อยส์หลอกทันที!)' },
+      { tag: 'แรงคู่ควบ • ทฤษฎี', q: 'แรงคู่ควบ 50 N ห่างกัน 10 cm โจทย์ไม่บอกจุดหมุน จะหาโมเมนต์แรงคู่ควบได้หรือไม่ และได้เท่าใด?', a: 'หาได้แน่นอน! เพราะโมเมนต์แรงคู่ควบรอบจุดใดๆ ในระนาบเดียวกันมีค่าคงที่เสมอ Mc = F × D = 50 × 0.1 = 5 N·m' }
+    ];
+
+    let masteredFC = JSON.parse(localStorage.getItem('phys_fc_mastered') || '[]');
+    let allFCOpen = false;
+    const fcGrid = document.getElementById('fc-grid');
+
+    function renderFlashcards() {
+      document.getElementById('fc-progress').textContent = `จำได้แล้ว ${masteredFC.length} / ${flashcards.length} ใบ`;
+      fcGrid.innerHTML = flashcards.map((c, idx) => {
+        const isMastered = masteredFC.includes(idx);
+        return `
+          <div class="fc-card ${isMastered ? 'mastered' : ''}">
+            <div class="fc-top">
+              <span class="badge">${c.tag}</span>
+              <span class="badge ${isMastered ? 'primary' : ''}">${isMastered ? '✓ จำได้แล้ว' : `ใบที่ ${idx + 1}`}</span>
+            </div>
+            <div class="fc-q">${idx + 1}. ${c.q}</div>
+            <div class="fc-a ${allFCOpen ? 'show' : ''}" id="fca-${idx}">
+              <strong>เฉลย: </strong>${c.a}
+            </div>
+            <div class="fc-footer">
+              <button class="btn toggle-one-fc" data-idx="${idx}" type="button">${allFCOpen ? 'ซ่อนเฉลย' : 'เปิดดูเฉลย'}</button>
+              <button class="btn ${isMastered ? 'primary' : ''} mark-fc" data-idx="${idx}" type="button">${isMastered ? '✓ จำแม่นแล้ว' : 'ติ๊กจำได้แล้ว'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      fcGrid.querySelectorAll('.toggle-one-fc').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.idx;
+          const ansEl = document.getElementById(`fca-${idx}`);
+          const showing = ansEl.classList.toggle('show');
+          btn.textContent = showing ? 'ซ่อนเฉลย' : 'เปิดดูเฉลย';
+        });
+      });
+      fcGrid.querySelectorAll('.mark-fc').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          if (masteredFC.includes(idx)) masteredFC = masteredFC.filter(x => x !== idx);
+          else masteredFC.push(idx);
+          localStorage.setItem('phys_fc_mastered', JSON.stringify(masteredFC));
+          renderFlashcards();
+        });
+      });
+    }
+    document.getElementById('toggle-all-fc').addEventListener('click', () => {
+      allFCOpen = !allFCOpen;
+      renderFlashcards();
+    });
+    renderFlashcards();
+
+    // ==================== SIMULATOR 1: LEVER ====================
+    function updateLever() {
+      const m1 = Number(document.getElementById('sim-m1').value);
+      const m2 = Number(document.getElementById('sim-m2').value);
+      const pivot = Number(document.getElementById('sim-pivot').value);
+      const mBeam = Number(document.getElementById('sim-mbeam').value);
+
+      document.getElementById('val-m1').textContent = `${m1} kg`;
+      document.getElementById('val-m2').textContent = `${m2} kg`;
+      document.getElementById('val-pivot').textContent = `${pivot.toFixed(1)} m`;
+      document.getElementById('val-mbeam').textContent = `${mBeam} kg`;
+
+      const d1 = pivot, d2 = 10 - pivot, dBeam = 5 - pivot;
+      let mCCW = m1 * 10 * d1;
+      let mCW = m2 * 10 * d2;
+      if (dBeam < 0) mCCW += mBeam * 10 * Math.abs(dBeam);
+      else if (dBeam > 0) mCW += mBeam * 10 * dBeam;
+
+      const diff = mCW - mCCW;
+      const tilt = Math.max(-14, Math.min(14, diff / 180));
+      const st = document.getElementById('lever-status');
+      if (Math.abs(diff) <= 50) {
+        st.textContent = Math.abs(diff) === 0 ? '✓ สมดุลเป๊ะ!' : '✓ ใกล้สมดุลมาก!';
+        st.style.color = 'var(--success)';
+      } else if (diff > 0) {
+        st.textContent = '↘ เอียงขวา (ตามเข็มมากกว่า)';
+        st.style.color = 'var(--warning)';
+      } else {
+        st.textContent = '↙ เอียงซ้าย (ทวนเข็มมากกว่า)';
+        st.style.color = 'var(--danger)';
+      }
+
+      const px = 50 + pivot * 36, py = 122;
+      document.getElementById('lever-svg').innerHTML = `
+        <line x1="20" y1="168" x2="440" y2="168" stroke="var(--border)" stroke-width="2"/>
+        <polygon points="${px},${py} ${px - 18},168 ${px + 18},168" fill="var(--c3)"/>
+        <text x="${px}" y="188" text-anchor="middle" font-size="12" fill="var(--muted)">จุดหมุน (${pivot.toFixed(1)} m)</text>
+        <g transform="rotate(${tilt}, ${px}, ${py})">
+          <rect x="50" y="${py - 7}" width="360" height="10" rx="3" fill="var(--text)"/>
+          <rect x="36" y="${py - 44}" width="40" height="36" rx="5" fill="var(--c1)"/>
+          <text x="56" y="${py - 21}" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">${m1}kg</text>
+          <rect x="384" y="${py - 44}" width="40" height="36" rx="5" fill="var(--c2)"/>
+          <text x="404" y="${py - 21}" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">${m2}kg</text>
+          ${mBeam > 0 ? `
+            <circle cx="230" cy="${py - 2}" r="4.5" fill="var(--c4)"/>
+            <line x1="230" y1="${py + 3}" x2="230" y2="${py + 34}" stroke="var(--c4)" stroke-width="2.5"/>
+            <polygon points="230,${py + 40} 225,${py + 31} 235,${py + 31}" fill="var(--c4)"/>
+            <text x="230" y="${py - 15}" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--c4)">C.G. (${mBeam * 10}N)</text>
+          ` : ''}
+          <text x="${(50 + px) / 2}" y="${py + 21}" text-anchor="middle" font-size="12" fill="var(--muted)">${d1.toFixed(1)} m</text>
+          <text x="${(px + 410) / 2}" y="${py + 21}" text-anchor="middle" font-size="12" fill="var(--muted)">${d2.toFixed(1)} m</text>
+        </g>
+      `;
+
+      const beamSide = dBeam === 0 ? 'ผ่านจุดหมุน (M=0)' : (dBeam > 0 ? `ฝั่งขวา (+ตามเข็ม ${mBeam * 10}×${dBeam.toFixed(1)})` : `ฝั่งซ้าย (+ทวนเข็ม ${mBeam * 10}×${Math.abs(dBeam).toFixed(1)})`);
+      document.getElementById('lever-math').innerHTML = `
+        <div>ΣMทวน = <strong style="color:var(--c1)">${mCCW.toFixed(0)} N·m</strong> &nbsp;|&nbsp; ΣMตาม = <strong style="color:var(--c2)">${mCW.toFixed(0)} N·m</strong></div>
+        <div style="color:var(--muted)">น้ำหนักคาน (${mBeam * 10} N ที่ 5.0 m): ${beamSide}</div>
+      `;
+    }
+    ['sim-m1', 'sim-m2', 'sim-pivot', 'sim-mbeam'].forEach(id => document.getElementById(id).addEventListener('input', updateLever));
+
+    // ==================== SIMULATOR 2: LAMI ====================
+    function updateLami() {
+      const th1 = Number(document.getElementById('sim-th1').value);
+      const th2 = Number(document.getElementById('sim-th2').value);
+      const W = Number(document.getElementById('sim-w3').value);
+      document.getElementById('val-th1').textContent = `${th1}°`;
+      document.getElementById('val-th2').textContent = `${th2}°`;
+      document.getElementById('val-w3').textContent = `${W} N`;
+
+      const rad = d => d * Math.PI / 180;
+      const oppT1 = 90 + th2, oppT2 = 90 + th1, oppW = 180 - th1 - th2;
+      const T1 = W * Math.sin(rad(oppT1)) / Math.sin(rad(oppW));
+      const T2 = W * Math.sin(rad(oppT2)) / Math.sin(rad(oppW));
+
+      const kx = 230, ky = 114, ceilY = 24, spanY = ky - ceilY;
+      const cAx = Math.max(24, kx - spanY / Math.tan(rad(th1)));
+      const cBx = Math.min(436, kx + spanY / Math.tan(rad(th2)));
+
+      document.getElementById('lami-svg').innerHTML = `
+        <line x1="20" y1="${ceilY}" x2="440" y2="${ceilY}" stroke="var(--text)" stroke-width="3.5"/>
+        <line x1="${cAx}" y1="${ceilY}" x2="${kx}" y2="${ky}" stroke="var(--c1)" stroke-width="3"/>
+        <line x1="${cBx}" y1="${ceilY}" x2="${kx}" y2="${ky}" stroke="var(--c2)" stroke-width="3"/>
+        <line x1="${kx}" y1="${ky}" x2="${kx}" y2="154" stroke="var(--c4)" stroke-width="3"/>
+        <rect x="${kx - 32}" y="154" width="64" height="32" rx="6" fill="var(--c4)"/>
+        <text x="${kx}" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">${W} N</text>
+        <circle cx="${kx}" cy="${ky}" r="5" fill="var(--text)"/>
+        <text x="${(cAx + kx) / 2 - 14}" y="${(ceilY + ky) / 2}" text-anchor="end" font-size="12" font-weight="bold" fill="var(--c1)">T₁=${T1.toFixed(0)}N</text>
+        <text x="${(cBx + kx) / 2 + 14}" y="${(ceilY + ky) / 2}" text-anchor="start" font-size="12" font-weight="bold" fill="var(--c2)">T₂=${T2.toFixed(0)}N</text>
+        <text x="${cAx + 14}" y="${ceilY + 18}" font-size="12" fill="var(--muted)">${th1}°</text>
+        <text x="${cBx - 32}" y="${ceilY + 18}" font-size="12" fill="var(--muted)">${th2}°</text>
+        <text x="${kx}" y="${ky - 16}" text-anchor="middle" font-size="12" fill="var(--muted)">มุมบน ${oppW}°</text>
+      `;
+      document.getElementById('lami-math').innerHTML = `
+        <div>T₁/sin(${oppT1}°) = T₂/sin(${oppT2}°) = ${W}/sin(${oppW}°)</div>
+        <div><strong style="color:var(--c1)">T₁ = ${T1.toFixed(1)} N</strong> &nbsp;|&nbsp; <strong style="color:var(--c2)">T₂ = ${T2.toFixed(1)} N</strong></div>
+      `;
+    }
+    ['sim-th1', 'sim-th2', 'sim-w3'].forEach(id => document.getElementById(id).addEventListener('input', updateLami));
+
+    // ==================== SIMULATOR 3: BOX TIPPING VS SLIDING ====================
+    function updateBox() {
+      const F = Number(document.getElementById('sim-fpush').value);
+      const h = Number(document.getElementById('sim-hpush').value);
+      const mu = Number(document.getElementById('sim-mu').value);
+      const W = 400, width = 0.72;
+
+      document.getElementById('val-fpush').textContent = `${F} N`;
+      document.getElementById('val-hpush').textContent = `${h.toFixed(2)} m`;
+      document.getElementById('val-mu').textContent = mu.toFixed(2);
+
+      const fMax = mu * W;
+      const mTip = F * h;
+      const mRestore = W * (width / 2); // 144 N·m
+      const xShift = Math.min(width / 2, (F * h) / W);
+      const willTip = mTip > mRestore + 0.01;
+      const willSlide = F > fMax + 0.01;
+
+      const st = document.getElementById('box-status');
+      let tiltDeg = 0;
+      if (willTip && (!willSlide || (mRestore / h) < fMax)) {
+        st.textContent = '⚠ กำลังจะล้มคว่ำ!';
+        st.style.color = 'var(--danger)';
+        tiltDeg = 10;
+      } else if (willSlide) {
+        st.textContent = '→ กำลังไถล!';
+        st.style.color = 'var(--warning)';
+      } else if (Math.abs(mTip - mRestore) <= 2) {
+        st.textContent = '⚖ ล้มพอดี (สมดุลหมิ่นเหม่)';
+        st.style.color = 'var(--warning)';
+      } else {
+        st.textContent = '✓ สมดุล (หยุดนิ่ง)';
+        st.style.color = 'var(--success)';
+      }
+
+      const bx = 185, bw = 90, bh = 120, by = 160 - bh;
+      const pushY = 160 - (h / 1.2) * bh;
+      const nX = (bx + bw / 2) + (xShift / (width / 2)) * (bw / 2);
+
+      document.getElementById('box-svg').innerHTML = `
+        <line x1="25" y1="160" x2="435" y2="160" stroke="var(--text)" stroke-width="2.5"/>
+        <g transform="rotate(${tiltDeg}, ${bx + bw}, 160)">
+          <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="5" fill="var(--surface)" stroke="var(--text)" stroke-width="2.5"/>
+          <circle cx="${bx + bw / 2}" cy="${by + bh / 2}" r="4.5" fill="var(--c2)"/>
+          <line x1="${bx + bw / 2}" y1="${by + bh / 2}" x2="${bx + bw / 2}" y2="154" stroke="var(--c2)" stroke-width="2.5"/>
+          <polygon points="${bx + bw / 2},160 ${bx + bw / 2 - 5},149 ${bx + bw / 2 + 5},149" fill="var(--c2)"/>
+          <text x="${bx + bw / 2}" y="${by + bh / 2 - 10}" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--c2)">mg=400N</text>
+          <line x1="${bx - 64}" y1="${pushY}" x2="${bx - 6}" y2="${pushY}" stroke="var(--c1)" stroke-width="3"/>
+          <polygon points="${bx},${pushY} ${bx - 10},${pushY - 5} ${bx - 10},${pushY + 5}" fill="var(--c1)"/>
+          <text x="${bx - 70}" y="${pushY - 6}" text-anchor="end" font-size="12" font-weight="bold" fill="var(--c1)">F=${F}N</text>
+          <text x="${bx - 70}" y="${pushY + 13}" text-anchor="end" font-size="12" fill="var(--muted)">h=${h.toFixed(2)}m</text>
+          <circle cx="${bx + bw}" cy="160" r="5" fill="var(--danger)"/>
+          <text x="${bx + bw + 10}" y="177" font-size="12" font-weight="bold" fill="var(--danger)">จุดหมุน A</text>
+        </g>
+        <line x1="${nX}" y1="189" x2="${nX}" y2="166" stroke="var(--c3)" stroke-width="3"/>
+        <polygon points="${nX},160 ${nX - 5},170 ${nX + 5},170" fill="var(--c3)"/>
+        <text x="${nX}" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--c3)">N</text>
+        <line x1="${bx + bw - 10}" y1="160" x2="${bx + 16}" y2="160" stroke="var(--c4)" stroke-width="3"/>
+        <polygon points="${bx + 10},160 ${bx + 20},155 ${bx + 20},165" fill="var(--c4)"/>
+        <text x="${bx - 6}" y="178" text-anchor="end" font-size="12" font-weight="bold" fill="var(--c4)">fs(max=${fMax.toFixed(0)}N)</text>
+      `;
+      document.getElementById('box-math').innerHTML = `
+        <div>ฐานกว้าง 0.72 m, หนัก 400 N → Mต้านล้ม = 400×0.36 = <strong>144 N·m</strong></div>
+        <div>Mทำให้ล้ม = F×h = <strong>${mTip.toFixed(1)} N·m</strong> &nbsp;|&nbsp; แรงเริ่มไถล = <strong>${fMax.toFixed(0)} N</strong></div>
+      `;
+    }
+    ['sim-fpush', 'sim-hpush', 'sim-mu'].forEach(id => document.getElementById(id).addEventListener('input', updateBox));
+
+    // ==================== SIMULATOR 4: COUPLE ====================
+    function updateCouple() {
+      const F = Number(document.getElementById('sim-fc').value);
+      const L = Number(document.getElementById('sim-lc').value);
+      const th = Number(document.getElementById('sim-thc').value);
+      document.getElementById('val-fc').textContent = `${F} N`;
+      document.getElementById('val-lc').textContent = `${L.toFixed(2)} m`;
+      document.getElementById('val-thc').textContent = `${th}°`;
+
+      const rad = th * Math.PI / 180;
+      const D = L * Math.sin(rad);
+      const Mc = F * D;
+
+      const cx = 230, cy = 100, rPx = 52 + L * 36;
+      const leftX = cx - rPx, rightX = cx + rPx;
+      const arrowLen = 58, dx = arrowLen * Math.cos(rad), dy = arrowLen * Math.sin(rad);
+
+      document.getElementById('couple-svg').innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${rPx}" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="6,4"/>
+        <line x1="${leftX}" y1="${cy}" x2="${rightX}" y2="${cy}" stroke="var(--text)" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--text)"/>
+        <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="12" fill="var(--muted)">L = ${L.toFixed(2)} m</text>
+        <line x1="${leftX}" y1="${cy}" x2="${leftX + dx}" y2="${cy - dy}" stroke="var(--c1)" stroke-width="3.2"/>
+        <circle cx="${leftX + dx}" cy="${cy - dy}" r="4.5" fill="var(--c1)"/>
+        <text x="${leftX + dx - 10}" y="${cy - dy - 8}" text-anchor="end" font-size="12" font-weight="bold" fill="var(--c1)">F=${F}N</text>
+        <line x1="${rightX}" y1="${cy}" x2="${rightX - dx}" y2="${cy + dy}" stroke="var(--c1)" stroke-width="3.2"/>
+        <circle cx="${rightX - dx}" cy="${cy + dy}" r="4.5" fill="var(--c1)"/>
+        <text x="${rightX - dx + 10}" y="${cy + dy + 15}" text-anchor="start" font-size="12" font-weight="bold" fill="var(--c1)">F=${F}N</text>
+        <text x="${cx}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--c2)">หมุนตามเข็มนาฬิกา (ΣF = 0, แต่ ΣM ≠ 0)</text>
+        <text x="${cx}" y="192" text-anchor="middle" font-size="12" fill="var(--muted)">ระยะตั้งฉาก D = L·sin(${th}°) = ${D.toFixed(3)} m</text>
+      `;
+      document.getElementById('couple-math').innerHTML = `
+        <div>Mc = F × D = ${F} × (${L.toFixed(2)} × sin ${th}°) = <strong style="color:var(--c2)">${Mc.toFixed(1)} N·m</strong></div>
+        <div style="color:var(--muted)">โมเมนต์รอบจุดใดๆ ในระนาบเดียวกัน = ${Mc.toFixed(1)} N·m คงที่เสมอ!</div>
+      `;
+    }
+    ['sim-fc', 'sim-lc', 'sim-thc'].forEach(id => document.getElementById(id).addEventListener('input', updateCouple));
+
+    updateLever(); updateLami(); updateBox(); updateCouple();
+
+    // ==================== 24-QUESTION MOCK EXAM ====================
+    const topicMeta = {
+      three_forces: { name: 'สามแรง', total: 6 },
+      rotation: { name: 'สมดุลต่อการหมุน', total: 11 },
+      lever: { name: 'คาน', total: 4 },
+      couple: { name: 'แรงคู่ควบ', total: 3 }
+    };
+
+    const questions = [
+      // === สามแรง (6) ===
+      {
+        id: 1, topic: 'three_forces', type: 'ทฤษฎี',
+        q: 'น้ำหนัก W แขวนด้วยเชือกเบา 2 เส้น โดยเชือก T₁ เอียงซ้ายทำมุม 30° กับแนวดิ่ง และ T₂ เอียงขวาทำมุม 60° กับแนวดิ่ง จนสมดุล เมื่อเขียนรูปสามเหลี่ยมแทนแรงทั้งสาม ข้อใดถูกต้อง?',
+        svg: `<svg viewBox="0 0 280 124" style="max-width:260px;height:auto">
+          <line x1="30" y1="15" x2="250" y2="15" stroke="var(--text)" stroke-width="3"/>
+          <line x1="140" y1="15" x2="140" y2="72" stroke="var(--muted)" stroke-dasharray="4,3"/>
+          <line x1="98" y1="15" x2="140" y2="72" stroke="var(--c1)" stroke-width="2.5"/>
+          <line x1="224" y1="15" x2="140" y2="72" stroke="var(--c2)" stroke-width="2.5"/>
+          <line x1="140" y1="72" x2="140" y2="96" stroke="var(--c4)" stroke-width="2.5"/>
+          <rect x="120" y="96" width="40" height="22" rx="4" fill="var(--c4)"/>
+          <text x="140" y="111" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">W</text>
+          <text x="105" y="47" font-size="12" fill="var(--c1)" font-weight="bold">T₁</text>
+          <text x="184" y="47" font-size="12" fill="var(--c2)" font-weight="bold">T₂</text>
+          <text x="119" y="34" font-size="12" fill="var(--muted)">30°</text>
+          <text x="148" y="34" font-size="12" fill="var(--muted)">60°</text>
+        </svg>`,
+        choices: [
+          'เวกเตอร์ทั้ง 3 ต่อกันแบบหางต่อหัวเป็นวงปิด โดยด้าน T₁ ยาวกว่า T₂ และด้าน W ยาวที่สุด',
+          'เวกเตอร์ T₁ และ T₂ ยาวเท่ากัน และหันหัวลูกศรชนกันที่จุดยอด',
+          'เวกเตอร์ W สั้นที่สุด และด้าน T₂ ยาวกว่าด้าน T₁',
+          'ไม่สามารถเขียนเป็นรูปสามเหลี่ยมปิดได้ เพราะมุมทั้งสองข้างไม่เท่ากัน'
+        ],
+        ans: 0,
+        explain: 'แรง 3 แรงสมดุลต้องต่อหางต่อหัวเป็นสามเหลี่ยมปิด และมุมระหว่างเชือก = 30° + 60° = 90° ทำให้ W เป็นด้านตรงข้ามมุมฉาก (ยาวที่สุด) ส่วน T₁ = W·cos30° ≈ 0.866W ยาวกว่า T₂ = W·cos60° = 0.5W (ตรงชีทหน้า 137 ข้อ 13 และหน้า 153 ข้อ 1)'
+      },
+      {
+        id: 2, topic: 'three_forces', type: 'คำนวณ',
+        q: 'แรง 3 แรงกระทำร่วมจุดทำให้วัตถุสมดุล โดย F₁ = 12 N ชี้ซ้าย, F₂ ชี้ลงทำมุม 90° กับ F₁, และ F₃ ชี้เฉียงขึ้นขวาทำมุม 143° กับ F₁ และทำมุม 127° กับ F₂ จงหาขนาดของ F₂ และ F₃ ตามลำดับ (sin37° = 3/5, sin53° = 4/5)',
+        choices: ['6 N และ 10 N', '9 N และ 15 N', '15 N และ 9 N', '16 N และ 20 N'],
+        ans: 1,
+        explain: 'ใช้ทฤษฎีลามิ:\n• มุมตรงข้าม F₁ = 127° (sin127° = sin53° = 4/5)\n• มุมตรงข้าม F₂ = 143° (sin143° = sin37° = 3/5)\n• มุมตรงข้าม F₃ = 90° (sin90° = 1)\nจะได้ 12 / (4/5) = F₂ / (3/5) = F₃ / 1 → ค่าคงที่ = 15\nดังนั้น F₂ = 15 × (3/5) = 9 N และ F₃ = 15 N'
+      },
+      {
+        id: 3, topic: 'three_forces', type: 'คำนวณ',
+        q: 'วัตถุมวล 1.2 กิโลกรัม ผูกเชือกเบา 2 เส้นแขวนกับเพดาน โดยเชือกแต่ละเส้นเอียงทำมุม 60° กับเพดานเท่ากัน จงหาแรงตึงในเชือกแต่ละเส้น (g = 10 m/s²)',
+        choices: ['2√3 N', '4√3 N', '6 N', '6√3 N'],
+        ans: 1,
+        explain: 'น้ำหนัก W = mg = 1.2 × 10 = 12 N\nสมดุลแนวดิ่ง (ΣFy = 0): 2T·sin60° = 12\n2T·(√3/2) = 12 → T√3 = 12 → T = 12/√3 = 4√3 N'
+      },
+      {
+        id: 4, topic: 'three_forces', type: 'คำนวณ',
+        q: 'คานเบายาว 3 เมตร ปลาย A ยันกำแพงเรียบในแนวระดับ ปลาย B แขวนน้ำหนัก 80 นิวตัน และผูกเชือกจากปลาย B โยงขึ้นไปติดกำแพงเหนือจุด A สูง 4 เมตร จงหาแรงตึงเชือก T และแรงปฏิกิริยาที่กำแพงผลักคานที่ปลาย A',
+        svg: `<svg viewBox="0 0 260 132" style="max-width:240px;height:auto">
+          <rect x="35" y="10" width="12" height="106" fill="var(--muted)" opacity="0.45"/>
+          <line x1="47" y1="22" x2="180" y2="96" stroke="var(--c1)" stroke-width="2.5"/>
+          <line x1="47" y1="96" x2="180" y2="96" stroke="var(--text)" stroke-width="4"/>
+          <line x1="180" y1="96" x2="180" y2="122" stroke="var(--c4)" stroke-width="2.5"/>
+          <polygon points="180,128 175,119 185,119" fill="var(--c4)"/>
+          <text x="20" y="28" font-size="12" font-weight="bold" fill="var(--text)">C</text>
+          <text x="20" y="100" font-size="12" font-weight="bold" fill="var(--text)">A</text>
+          <text x="187" y="100" font-size="12" font-weight="bold" fill="var(--text)">B</text>
+          <text x="54" y="65" font-size="12" fill="var(--muted)">4 m</text>
+          <text x="108" y="114" font-size="12" fill="var(--muted)">3 m</text>
+          <text x="122" y="50" font-size="12" font-weight="bold" fill="var(--c1)">T</text>
+          <text x="190" y="124" font-size="12" font-weight="bold" fill="var(--c4)">80 N</text>
+        </svg>`,
+        choices: ['T = 100 N และ NA = 60 N', 'T = 60 N และ NA = 100 N', 'T = 50 N และ NA = 30 N', 'T = 100 N และ NA = 80 N'],
+        ans: 0,
+        explain: 'ใช้ทฤษฎีสามเหลี่ยมแทนแรง (ด้านขนาน): ด้าน AB = 3 m, AC = 4 m → เชือก BC = √(3²+4²) = 5 m\nT/5 = NA/3 = 80/4 = 20\nจะได้ T = 20 × 5 = 100 N และ NA = 20 × 3 = 60 N (ตรงแนวหน้า 134 ข้อ 7)'
+      },
+      {
+        id: 5, topic: 'three_forces', type: 'คำนวณ',
+        q: 'ชายมวล 60 กิโลกรัม โหนเชือกเบาที่จุด O โดยปลายเชือก AO ผูกทำมุม 60° กับเพดานแนวราบ และปลาย BO ทำมุม 30° กับเพดานแนวราบ จงหาแรงตึงในเชือก AO และ BO ตามลำดับ (g = 10 m/s²)',
+        choices: ['300 N และ 300√3 N', '300√3 N และ 300 N', '400√3 N และ 400 N', '600 N และ 300 N'],
+        ans: 1,
+        explain: 'W = 600 N และมุมระหว่างเชือกทั้งสอง = 180° − 60° − 30° = 90°\nใช้ลามิ: T_AO / sin120° = T_BO / sin150° = 600 / sin90°\nT_AO = 600 × (√3/2) = 300√3 N และ T_BO = 600 × (1/2) = 300 N (เชือก AO ชันกว่าจึงรับแรงมากกว่า!)'
+      },
+      {
+        id: 6, topic: 'three_forces', type: 'คำนวณ',
+        q: 'มวล 10 กิโลกรัม วางบนพื้นราบที่มีสัมประสิทธิ์แรงเสียดทานสถิต 0.4 ผูกเชือกแนวราบเชื่อมปมเชือกที่มีเชือกอีกเส้นโยงติดผนังทำมุม 30° กับผนังแนวดิ่ง และแขวนมวล m ห้อยลงมาจากปม มวล m มากที่สุดที่ระบบยังสมดุลได้มีค่ากี่กิโลกรัม?',
+        choices: ['4 kg', '4√3 kg', '40√3 kg', '80 kg'],
+        ans: 1,
+        explain: '1) แรงเสียดทานสูงสุดของมวล 10 kg: fs,max = μs·N = 0.4 × 100 = 40 N = Tแนวนอน\n2) ที่ปมเชือก แนวนอน: Tเอียง·sin30° = 40 → Tเอียง = 80 N\n3) แนวดิ่ง: mg = Tเอียง·cos30° = 80 × (√3/2) = 40√3 N → m = 4√3 kg (ตรงแนวหน้า 136 ข้อ 10)'
+      },
+
+      // === สมดุลต่อการหมุน (11) ===
+      {
+        id: 7, topic: 'rotation', type: 'ทฤษฎี',
+        q: 'ข้อใดกล่าวถึงจุดศูนย์กลางมวล (C.M.) และจุดศูนย์ถ่วง (C.G.) ได้ถูกต้องที่สุด?',
+        choices: [
+          'จุด C.M. และ C.G. ต้องอยู่ภายในเนื้อวัตถุเสมอ ไม่สามารถอยู่นอกเนื้อวัตถุได้',
+          'บนผิวโลกที่ค่า g สม่ำเสมอ C.M. และ C.G. อยู่ตำแหน่งเดียวกัน และอาจอยู่นอกเนื้อวัตถุได้ เช่น วงแหวน',
+          'ถ้าออกแรงผลักวัตถุแล้ววัตถุเคลื่อนที่โดยไม่หมุน แสดงว่าแนวแรงไม่ผ่านจุด C.M.',
+          'วัตถุที่หมุนด้วยความเร็วเชิงมุมคงตัวถือว่าไม่อยู่ในสมดุลต่อการหมุน'
+        ],
+        ans: 1,
+        explain: 'ตรงตามชีทหน้า 141: บนผิวโลกที่ค่า g สม่ำเสมอ C.M. และ C.G. อยู่ตำแหน่งเดียวกัน (แต่ถ้าบริเวณนั้นค่า g ต่างกันอาจอยู่คนละตำแหน่งได้) และอาจอยู่นอกเนื้อวัตถุได้ เช่น วงแหวน'
+      },
+      {
+        id: 8, topic: 'rotation', type: 'ทฤษฎี',
+        q: 'ของเล่นนกอินทรีสามารถทรงตัวนิ่งอยู่บนปลายนิ้วได้โดยไม่ตกลงมา เมื่อเอามือกดที่หางหรือปีก นกจะสั่นไปมาแต่กลับมาอยู่ในท่าเดิมได้ จุดศูนย์กลางมวลของของเล่นนกอินทรีควรอยู่ที่บริเวณใด?',
+        choices: [
+          'ตรงจุดที่จะงอยปากสัมผัสกับปลายนิ้วพอดี',
+          'อยู่เหนือจุดที่จะงอยปากสัมผัสกับปลายนิ้ว',
+          'อยู่ใต้จุดที่จะงอยปากสัมผัสกับปลายนิ้ว',
+          'อยู่ในระดับเดียวกับจะงอยปากแต่อยู่ด้านหน้านกอินทรี'
+        ],
+        ans: 2,
+        explain: 'ตรงชีทหน้า 142 ข้อ 1: การทรงตัวแบบสมดุลเสถียร จุด C.M. ต้องอยู่ "ใต้จุดหมุน" (ใต้จุดที่จะงอยปากสัมผัสปลายนิ้ว) เพื่อให้เกิดโมเมนต์ดึงกลับ'
+      },
+      {
+        id: 9, topic: 'rotation', type: 'วิเคราะห์',
+        q: 'แขวนกรอบรูปสี่เหลี่ยมผืนผ้าสม่ำเสมอ กว้าง 1.8 m สูง 0.8 m มวล m ด้วยแรง F₁ (ขอบซ้าย) และ F₂ (ขอบขวา) อย่างสมดุล ถ้าให้มุมล่างซ้าย (จุด A) เป็นจุดหมุน สมการใดถูกต้อง?',
+        svg: `<svg viewBox="0 0 280 132" style="max-width:260px;height:auto">
+          <rect x="65" y="38" width="150" height="70" fill="var(--surface)" stroke="var(--c1)" stroke-width="2.5"/>
+          <line x1="65" y1="38" x2="65" y2="12" stroke="var(--text)" stroke-width="2.5"/>
+          <polygon points="65,7 60,16 70,16" fill="var(--text)"/>
+          <line x1="215" y1="38" x2="215" y2="12" stroke="var(--text)" stroke-width="2.5"/>
+          <polygon points="215,7 210,16 220,16" fill="var(--text)"/>
+          <line x1="140" y1="73" x2="140" y2="118" stroke="var(--c4)" stroke-width="2.5"/>
+          <polygon points="140,125 135,116 145,116" fill="var(--c4)"/>
+          <circle cx="65" cy="108" r="5" fill="var(--danger)"/>
+          <text x="50" y="26" font-size="12" font-weight="bold" fill="var(--text)">F₁</text>
+          <text x="223" y="26" font-size="12" font-weight="bold" fill="var(--text)">F₂</text>
+          <text x="140" y="31" text-anchor="middle" font-size="12" fill="var(--muted)">1.8 m</text>
+          <text x="34" y="77" font-size="12" fill="var(--muted)">0.8 m</text>
+          <text x="74" y="102" font-size="12" font-weight="bold" fill="var(--danger)">A</text>
+          <text x="150" y="121" font-size="12" font-weight="bold" fill="var(--c4)">mg</text>
+        </svg>`,
+        choices: [
+          'mg × 1.8 = F₂ × 0.9',
+          '(F₁ × 1.8) + (F₂ × 1.8) = mg × 0.9',
+          'mg × 0.9 = F₂ × 1.8',
+          'mg × 0.8 = F₂ × 1.8'
+        ],
+        ans: 2,
+        explain: 'แนวแรง F₁ ผ่านจุด A (M = 0), น้ำหนัก mg อยู่กึ่งกลางห่าง A ในแนวตั้งฉาก 0.9 m (ตามเข็ม), แรง F₂ ห่าง A 1.8 m (ทวนเข็ม) → mg × 0.9 = F₂ × 1.8 (ความสูง 0.8 m เป็นตัวหลอก! ตรงหน้า 145 ข้อ 8)'
+      },
+      {
+        id: 10, topic: 'rotation', type: 'วิเคราะห์',
+        q: 'คานสม่ำเสมอยาว 1 m มวล m₂ แขวนด้วยเชือก T₁ (มุม θ₁ กับแนวราบ) ที่ปลายซ้าย A และเชือก T₂ (มุม θ₂ กับแนวราบ) ที่ปลายขวา มีคนมวล m₁ ยืนห่างจุด A 0.2 m ถ้าให้จุด A เป็นจุดหมุน สมการโมเมนต์ใดถูกต้อง?',
+        svg: `<svg viewBox="0 0 320 122" style="max-width:300px;height:auto">
+          <rect x="60" y="64" width="200" height="8" rx="2" fill="var(--surface)" stroke="var(--c1)" stroke-width="2.2"/>
+          <line x1="60" y1="64" x2="24" y2="24" stroke="var(--text)" stroke-width="2.5"/>
+          <line x1="260" y1="64" x2="296" y2="24" stroke="var(--text)" stroke-width="2.5"/>
+          <line x1="100" y1="72" x2="100" y2="106" stroke="var(--c4)" stroke-width="2.5"/>
+          <line x1="160" y1="72" x2="160" y2="106" stroke="var(--c2)" stroke-width="2.5"/>
+          <circle cx="60" cy="68" r="5" fill="var(--danger)"/>
+          <text x="48" y="86" font-size="12" font-weight="bold" fill="var(--danger)">A</text>
+          <text x="19" y="56" font-size="12" fill="var(--muted)">θ₁</text>
+          <text x="284" y="56" font-size="12" fill="var(--muted)">θ₂</text>
+          <text x="46" y="32" font-size="12" font-weight="bold" fill="var(--text)">T₁</text>
+          <text x="263" y="32" font-size="12" font-weight="bold" fill="var(--text)">T₂</text>
+          <text x="160" y="54" text-anchor="middle" font-size="12" fill="var(--muted)">ยาว 1 m</text>
+          <text x="76" y="92" font-size="12" fill="var(--muted)">0.2m</text>
+          <text x="108" y="112" font-size="12" font-weight="bold" fill="var(--c4)">m₁g</text>
+          <text x="168" y="112" font-size="12" font-weight="bold" fill="var(--c2)">m₂g</text>
+        </svg>`,
+        choices: [
+          '(m₁g × 0.2) + (m₂g × 0.5) = T₂·sinθ₂ × 1',
+          '(m₁g × 0.2) + (m₂g × 0.5) = T₂·cosθ₂ × 1',
+          '(m₁g × 0.2) + (m₂g × 0.5) = (T₂·cosθ₂ × 1) + (T₂·sinθ₂ × 1)',
+          '(m₁g × 0.2) + (m₂g × 1.0) = T₂·sinθ₂ × 1'
+        ],
+        ans: 0,
+        explain: 'ตรงชีทหน้า 145 ข้อ 10 (เฉลยสีแดงในชีทครู!): แรง T₁ และ T₂·cosθ₂ ผ่านจุดหมุน A จึงไม่เกิดโมเมนต์ น้ำหนักคาน m₂g อยู่ที่กึ่งกลาง (0.5 m) เหลือ ΣMตาม = ΣMทวน → (m₁g × 0.2) + (m₂g × 0.5) = T₂·sinθ₂ × 1'
+      },
+      {
+        id: 11, topic: 'rotation', type: 'วิเคราะห์',
+        q: 'จากรูปคานและคนในข้อ 10 ข้อใดเขียนสมการสมดุลแนวราบ (ΣFx = 0) และแนวดิ่ง (ΣFy = 0) ได้ถูกต้องทั้งสองสมการ?',
+        choices: [
+          'T₁·cosθ₁ = T₂·cosθ₂  และ  T₁·sinθ₁ + T₂·sinθ₂ = m₁g + m₂g',
+          'T₁·sinθ₁ = T₂·sinθ₂  และ  T₁·cosθ₁ + T₂·cosθ₂ = m₁g + m₂g',
+          'T₁·cosθ₁ = T₂·sinθ₂  และ  T₁ + T₂ = (m₁ + m₂)g',
+          'T₁·sinθ₁ = T₂·cosθ₂  และ  T₁ + T₂ = m₁ + m₂'
+        ],
+        ans: 0,
+        explain: 'ตรงชีทหน้า 145 ข้อ 9 และ 11 (เฉลยสีแดง!): แตกแรงเข้าแกน x ได้แรงซ้าย T₁·cosθ₁ = แรงขวา T₂·cosθ₂ และแกน y แรงขึ้น T₁·sinθ₁ + T₂·sinθ₂ = แรงลง m₁g + m₂g'
+      },
+      {
+        id: 12, topic: 'rotation', type: 'วิเคราะห์',
+        q: 'กล่องสี่เหลี่ยมสม่ำเสมอกว้าง 5 m วางบนพื้นฝืดมาก เมื่อออกแรงผลัก Fpush ไปทางขวาที่ความสูง 3.5 m จนกล่องกำลังจะล้มรอบมุมล่างขวา (จุด A) ข้อใดถูกต้องทั้งตำแหน่งของแรง N และสมการโมเมนต์รอบจุด A?',
+        choices: [
+          'แรง N อยู่กึ่งกลางฐาน และ mg × 2.5 = Fpush × 5',
+          'แรง N เลื่อนมาอยู่ที่ขอบล่างด้านขวา (จุด A) และ mg × 2.5 = Fpush × 3.5',
+          'แรง N เลื่อนไปอยู่ที่ขอบล่างด้านซ้าย และ mg × 5 = Fpush × 3.5',
+          'แรง N อยู่ที่จุด A และ N × 2.5 = mg × 3.5'
+        ],
+        ans: 1,
+        explain: 'ตรงชีทหน้า 148 ข้อ 1 และหน้า 149 ข้อ 4 (เฉลยสีแดง!): ขณะกล่องกำลังจะล้ม แรง N จะย้ายไปที่ขอบล่างด้านขวา (จุด A) และเมื่อ Take Moment รอบ A จะได้ mg × (5/2) = Fpush × 3.5 → mg × 2.5 = Fpush × 3.5'
+      },
+      {
+        id: 13, topic: 'rotation', type: 'คำนวณ',
+        q: 'กล่องสม่ำเสมอฐานกว้าง 0.2 เมตร สูง 0.5 เมตร หนัก 200 นิวตัน วางบนพื้นฝืดมาก ถ้าออกแรง P ที่มุมบนขวาในทิศเฉียงลงขวาทำมุม 37° กับแนวระดับ ต้องออกแรง P เท่าใดจึงจะทำให้กล่องล้มพอดี? (cos37° = 0.8, sin37° = 0.6)',
+        choices: ['25 N', '50 N', '75 N', '100 N'],
+        ans: 1,
+        explain: 'Take Moment รอบมุมล่างขวา: แรงย่อยแนวดิ่ง P·sin37° ลากผ่านจุดหมุนพอดี (M = 0) เหลือเฉพาะแรงย่อยแนวราบ P·cos37° ที่สูง 0.5 m\nP·cos37° × 0.5 = 200 × (0.2/2) → 0.8P × 0.5 = 20 → 0.4P = 20 → P = 50 N (ตรงหน้า 149 ข้อ 5)'
+      },
+      {
+        id: 14, topic: 'rotation', type: 'คำนวณ',
+        q: 'ออกแรง F = 160 นิวตัน ผลักตู้เย็นมวล 40 กิโลกรัม บนพื้นฝืดที่ความสูง 90 เซนติเมตรจากพื้นโดยตู้เย็นไม่ล้ม กำหนดตู้เย็นสูง 120 เซนติเมตร และ C.M. อยู่สูงจากพื้น 40 เซนติเมตร จงหาความกว้างน้อยที่สุดของฐานตู้เย็น (x)',
+        choices: ['36 cm', '60 cm', '72 cm', '90 cm'],
+        ans: 2,
+        explain: 'รอบขอบล่างด้านที่ล้ม: F × h = mg × (x/2)\n160 × 90 = 400 × (x/2) → 14,400 = 200x → x = 72 cm (ความสูง 120 cm และ C.M. 40 cm เป็นข้อมูลหลอก! ตรงหน้า 150 ข้อ 7)'
+      },
+      {
+        id: 15, topic: 'rotation', type: 'คำนวณ',
+        q: 'วัตถุก้อนหนึ่งทรงสี่เหลี่ยมฐานกว้าง 50 cm สูง 100 cm หนัก 2,000 N วางบนพื้นราบที่มี μs = 0.4 ถ้าออกแรงแนวราบ 800 N จุดที่ออกแรงแล้วทำให้วัตถุล้มพอดีจะต้องอยู่สูงจากพื้นกี่เซนติเมตร?',
+        choices: ['50.0 cm', '62.5 cm', '75.0 cm', '80.0 cm'],
+        ans: 1,
+        explain: 'รอบขอบล่างด้านที่ล้ม: F × h = W × (กว้างฐาน/2)\n800 × h = 2,000 × (50/2) = 50,000 → h = 50,000 / 800 = 62.5 cm (ตรงหน้า 149 ข้อ 6)'
+      },
+      {
+        id: 16, topic: 'rotation', type: 'คำนวณ',
+        q: 'ชายหนัก 500 N กำลังปีนบันไดสม่ำเสมอยาว 5.0 m หนัก 100 N ซึ่งพาดพิงผนังเกลี้ยง โดยปลายบันไดบนพื้นหยาบ (μs = 0.5) อยู่ห่างผนัง 3.0 m ชายคนนี้จะขึ้นบันไดไปได้ไกลที่สุดกี่เมตรก่อนบันไดจะไถลลงมา?',
+        choices: ['2.5 m', '3.0 m', '3.5 m', '4.0 m'],
+        ans: 2,
+        explain: '1) ความสูงผนัง = √(5² − 3²) = 4 m\n2) NA = 500 + 100 = 600 N → fs,max = NB = 0.5 × 600 = 300 N\n3) รอบฐาน A (ขึ้นได้ระยะ x ตามบันได → ระยะแนวนอน = 3x/5):\n300 × 4 = 100(1.5) + 500(3x/5) → 1200 = 150 + 300x → x = 1050/300 = 3.5 m (ตรงหน้า 151 ข้อ 9)'
+      },
+      {
+        id: 17, topic: 'rotation', type: 'คำนวณ',
+        q: 'ท่อนไม้สม่ำเสมอ AB ยาว 4 เมตร มวล 4 กิโลกรัม ปลาย A ยึดติดบานพับที่ผนัง ปลาย B ผูกเส้นลวด BC ยาว 5 เมตร โยงขึ้นผนังทำให้ AB อยู่ในแนวระดับ และแขวนมวล 28 กิโลกรัมที่ปลาย B จงหาแรงตึงในลวด BC (g = 10 m/s²)',
+        choices: ['466.7 N', '480 N', '500 N', '560 N'],
+        ans: 2,
+        explain: 'จากสามเหลี่ยม ABC: AB = 4 m, BC = 5 m → AC = 3 m (sinθ = 3/5)\nTake Moment รอบบานพับ A:\nT·sinθ × 4 = (40 × 2) + (280 × 4) → T(3/5)(4) = 80 + 1120 = 1200\n2.4T = 1200 → T = 500 N (ตรงหน้า 151 ข้อ 10)'
+      },
+
+      // === คาน (4) ===
+      {
+        id: 18, topic: 'lever', type: 'คำนวณ',
+        q: 'คานเบาอันหนึ่งมีจุดหมุนห่างจากปลายซ้าย 1 m และปลายขวา 4 m ที่ปลายซ้ายแขวน 50 N ที่ปลายขวาแขวน 10 N ถ้าวางวัตถุมวล m ทางขวาห่างจากจุดหมุน 2 m แล้วคานสมดุลพอดี มวล m มีค่ากี่กิโลกรัม? (g = 10 m/s²)',
+        choices: ['0.5 kg', '1.0 kg', '2.0 kg', '5.0 kg'],
+        ans: 0,
+        explain: 'คานเบาไม่ต้องคิดน้ำหนักคาน! รอบจุดหมุน:\nΣMทวน = ΣMตาม → 50 × 1 = (10m × 2) + (10 × 4)\n50 = 20m + 40 → 20m = 10 → m = 0.5 kg (ตรงหน้า 142 ข้อ 2 ล่าง)'
+      },
+      {
+        id: 19, topic: 'lever', type: 'คำนวณ',
+        q: 'คานสม่ำเสมอยาว 6 เมตร หนัก 8 นิวตัน มีจุดหมุนอยู่ห่างจากปลายขวา 1 เมตร ต้องออกแรง F กดลงที่ปลายขวาเท่าใดจึงจะทำให้คานสมดุลในแนวระดับ?',
+        choices: ['8 N', '16 N', '24 N', '40 N'],
+        ans: 1,
+        explain: 'คานสม่ำเสมอ → น้ำหนัก 8 N ตกที่กึ่งกลางคาน (3 m จากปลายขวา) ซึ่งอยู่ซ้ายจุดหมุน = 3 − 1 = 2 m\nΣMทวน = ΣMตาม → 8 × 2 = F × 1 → F = 16 N (ตรงหน้า 143 ข้อ 3)'
+      },
+      {
+        id: 20, topic: 'lever', type: 'คำนวณ',
+        q: 'นาย A และนาย B แบกกระดานสม่ำเสมอยาว 10 เมตร มวล 20 กิโลกรัม ที่ปลายทั้งสองข้างในแนวระดับ โดยมีเด็กมวล 5 กิโลกรัม ยืนบนกระดานห่างจากนาย A เป็นระยะ 3 เมตร นาย A และนาย B ต้องออกแรงคนละกี่นิวตันตามลำดับ? (g = 10 m/s²)',
+        choices: ['155 N และ 135 N', '115 N และ 85 N', '135 N และ 115 N', '85 N และ 115 N'],
+        ans: 2,
+        explain: 'น้ำหนักกระดาน = 200 N (ที่ 5 m), น้ำหนักเด็ก = 50 N (ที่ 3 m จาก A)\n1) Take Moment รอบ A: FB × 10 = (50 × 3) + (200 × 5) = 150 + 1000 = 1150 → FB = 115 N\n2) ΣFy = 0: FA + FB = 250 → FA = 135 N (ตรงหน้า 144 ข้อ 6)'
+      },
+      {
+        id: 21, topic: 'lever', type: 'คำนวณ',
+        q: 'คานไม่สม่ำเสมอยาว 2 เมตร มีน้ำหนักคาน 100 นิวตัน อยู่ที่ระยะห่างจากปลาย A 0.8 เมตร ถ้าที่ปลาย B แขวนวัตถุหนัก 60 นิวตัน จุด P ที่จะใช้เชือกผูกแขวนคานให้สมดุลควรอยู่ห่างจากปลาย B กี่เมตร?',
+        choices: ['0.45 m', '0.50 m', '0.75 m', '1.00 m'],
+        ans: 2,
+        explain: 'ระยะจากแนว 100 N ถึงปลาย B = 2 − 0.8 = 1.2 m ให้จุด P ห่างจาก B เป็นระยะ x\nTake Moment รอบ P: 100 × (1.2 − x) = 60 × x\n120 − 100x = 60x → 160x = 120 → x = 0.75 m (ตรงหน้า 144 ข้อ 7)'
+      },
+
+      // === แรงคู่ควบ (3) ===
+      {
+        id: 22, topic: 'couple', type: 'ทฤษฎี',
+        q: 'ข้อใดกล่าวถึง "แรงคู่ควบ" และ "โมเมนต์ของแรงคู่ควบ" ได้ถูกต้องที่สุด?',
+        choices: [
+          'แรง 2 แรงขนาดเท่ากัน ทิศตรงข้าม แนวแรงขนานกัน ทำให้ ΣF = 0 แต่วัตถุหมุน และโมเมนต์รอบจุดใดๆ ในระนาบเดียวกันมีค่าคงที่เสมอ',
+          'แรง 2 แรงขนาดเท่ากัน ทิศทางเดียวกัน แนวแรงขนานกัน ทำให้วัตถุทั้งเลื่อนที่และหมุน',
+          'โมเมนต์ของแรงคู่ควบจะมีค่ามากขึ้นเมื่อเลือกจุดหมุนห่างจากแนวแรงมากขึ้น',
+          'สามารถต้านแรงคู่ควบให้หยุดหมุนได้ด้วยการออกแรงเดี่ยวเพียง 1 แรง'
+        ],
+        ans: 0,
+        explain: 'ตรงทฤษฎีหน้า 146: แรงคู่ควบมีขนาดเท่ากัน ทิศตรงข้าม แนวขนานกัน (ไม่ร่วมเส้นตรง) ทำให้ ΣF = 0 แต่วัตถุหมุน และมีโมเมนต์คงที่ = F × D รอบทุกจุดในระนาบเดียวกัน'
+      },
+      {
+        id: 23, topic: 'couple', type: 'คำนวณ',
+        q: 'แรง 2 แรงขนานกันแต่มีทิศตรงข้าม ขนาดเท่ากันแรงละ 50 นิวตัน แนวแรงทั้งสองห่างกัน 10 เซนติเมตร โมเมนต์ของแรงคู่นี้รอบจุดใดๆ ในระนาบของแรงทั้งคู่เป็นเท่าใด?',
+        choices: ['5 นิวตัน·เมตร', '25 นิวตัน·เมตร', '500 นิวตัน·เมตร', 'หาไม่ได้เพราะไม่ได้กำหนดจุดหมุน'],
+        ans: 0,
+        explain: 'เปลี่ยนหน่วยระยะห่าง D = 10 cm = 0.1 m\nMc = F × D = 50 × 0.1 = 5 N·m (ระวัง! ลืมแปลงหน่วยจะหลงตอบ 500 และไม่ต้องรู้จุดหมุนเพราะคงที่รอบทุกจุด ตรงหน้า 147 ข้อ 1)'
+      },
+      {
+        id: 24, topic: 'couple', type: 'คำนวณ',
+        q: 'ชายคนหนึ่งขับรถเลี้ยวซ้าย เกิดโมเมนต์ของแรงคู่ควบที่พวงมาลัย 200 นิวตัน·เมตร ถ้าพวงมาลัยมีเส้นผ่านศูนย์กลาง 0.4 เมตร จงหาแรงที่มือแต่ละข้างออกกระทำต่อพวงมาลัย',
+        choices: ['80 N', '250 N', '500 N', '1,000 N'],
+        ans: 2,
+        explain: 'ใช้สูตร Mc = F × D โดย D คือเส้นผ่านศูนย์กลาง (ระยะห่างระหว่างมือสองข้าง = 0.4 m ไม่ต้องหารครึ่ง!)\n200 = F × 0.4 → F = 200 / 0.4 = 500 N (ตรงหน้า 147 ข้อ 2)'
+      }
+    ];
+
+    let userAnswers = JSON.parse(localStorage.getItem('phys_quiz_answers') || '{}');
+    let quizMode = 'practice'; // 'practice' | 'exam'
+    let examSubmitted = false;
+    let activeFilter = 'all';
+
+    function updateQuizStats() {
+      const reveal = quizMode === 'practice' || examSubmitted;
+      let totalCorrect = 0, totalAnswered = 0;
+      const byTopic = {
+        three_forces: { c: 0, a: 0 },
+        rotation: { c: 0, a: 0 },
+        lever: { c: 0, a: 0 },
+        couple: { c: 0, a: 0 }
+      };
+
+      questions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          totalAnswered++;
+          byTopic[q.topic].a++;
+          if (userAnswers[q.id] === q.ans) {
+            totalCorrect++;
+            byTopic[q.topic].c++;
+          }
+        }
+      });
+
+      document.getElementById('global-score').textContent = reveal
+        ? `${totalCorrect} / ${questions.length}`
+        : `ทำแล้ว ${totalAnswered} / ${questions.length}`;
+
+      document.getElementById('topic-scoreboard').innerHTML = Object.entries(topicMeta).map(([k, m]) => {
+        const s = byTopic[k];
+        const val = reveal ? `${s.c}/${m.total} ถูก` : `${s.a}/${m.total} ทำแล้ว`;
+        return `<div class="sb-item"><span>${m.name}</span><strong class="mono">${val}</strong></div>`;
+      }).join('');
+
+      const banner = document.getElementById('exam-banner');
+      if (quizMode === 'exam' && examSubmitted) {
+        const pct = Math.round((totalCorrect / questions.length) * 100);
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong>ผลการสอบจำลอง:</strong> ได้คะแนน <strong>${totalCorrect} / ${questions.length} ข้อ (${pct}%)</strong> — ${pct >= 80 ? 'เยี่ยมมาก! พร้อมลงสนามสอบจริงแล้ว 🎉' : 'ลองเลื่อนดูเฉลยข้อที่ผิดและทวนในแท็บสรุปเนื้อหาอีกครั้งนะครับ 💪'}`;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const filtered = activeFilter === 'all' ? questions : questions.filter(q => q.topic === activeFilter);
+      const letters = ['ก.', 'ข.', 'ค.', 'ง.'];
+      const reveal = quizMode === 'practice' || examSubmitted;
+
+      container.innerHTML = filtered.map(q => {
+        const picked = userAnswers[q.id];
+        const answered = picked !== undefined;
+        const showFeedback = reveal && answered;
+        const isCorrect = picked === q.ans;
+
+        const choicesHtml = q.choices.map((ch, idx) => {
+          let cls = '';
+          let status = '';
+          if (showFeedback) {
+            if (idx === q.ans) {
+              cls = 'correct';
+              status = '<span class="choice-status" style="color:var(--success)">✓ ถูกต้อง</span>';
+            } else if (idx === picked && picked !== q.ans) {
+              cls = 'wrong';
+              status = '<span class="choice-status" style="color:var(--danger)">✗ ผิด</span>';
+            } else {
+              cls = 'dimmed';
+            }
+          } else if (answered && idx === picked) {
+            cls = 'selected';
+            status = '<span class="choice-status" style="color:var(--primary)">เลือกแล้ว</span>';
+          }
+          return `
+            <button type="button" class="choice-btn ${cls}" data-qid="${q.id}" data-idx="${idx}">
+              <strong>${letters[idx]}</strong>
+              <span>${ch}</span>
+              ${status}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="q-card">
+            <div class="q-head">
+              <div class="badge-row" style="margin:0">
+                <span class="badge primary">ข้อ ${q.id}</span>
+                <span class="badge">${topicMeta[q.topic].name}</span>
+                <span class="badge">${q.type}</span>
+              </div>
+              ${showFeedback ? `<span style="font-size:0.82rem;font-weight:700;color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${isCorrect ? '✓ ตอบถูก!' : '✗ ลองดูวิธีคิดด้านล่าง'}</span>` : ''}
+            </div>
+            <p class="q-text">${q.q}</p>
+            ${q.svg ? `<div class="q-diagram">${q.svg}</div>` : ''}
+            <div class="choices">${choicesHtml}</div>
+            ${showFeedback || (quizMode === 'exam' && examSubmitted) ? `
+              <div class="explain-box"><strong>วิธีคิด / เฉลย:</strong>\n${q.explain}</div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizMode === 'exam' && examSubmitted) return;
+          userAnswers[Number(btn.dataset.qid)] = Number(btn.dataset.idx);
+          localStorage.setItem('phys_quiz_answers', JSON.stringify(userAnswers));
+          updateQuizStats();
+          renderQuiz();
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+        renderQuiz();
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizMode = btn.dataset.mode;
+        examSubmitted = false;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === quizMode));
+        document.getElementById('submit-exam').style.display = quizMode === 'exam' ? 'inline-flex' : 'none';
+        updateQuizStats();
+        renderQuiz();
+      });
+    });
+
+    document.getElementById('submit-exam').addEventListener('click', () => {
+      examSubmitted = true;
+      updateQuizStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('reset-quiz').addEventListener('click', () => {
+      userAnswers = {};
+      examSubmitted = false;
+      localStorage.removeItem('phys_quiz_answers');
+      updateQuizStats();
+      renderQuiz();
+    });
+
+    updateQuizStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
